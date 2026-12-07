@@ -18,6 +18,10 @@ jobs:
           test -f site/tietosuoja.html
           test -f site/selitys.html
           test -f site/og.jpg
+          test -f site/joulu.html
+          test -f site/joulu/enkelikello.glb
+          test -f site/joulu/kello.min.js
+          grep -q 'id="nayttamo"' site/joulu.html
           grep -q 'id="stage"' site/index.html
           grep -q 'Tietosuojaseloste' site/tietosuoja.html
           grep -q 'id="stage"' site/selitys.html
