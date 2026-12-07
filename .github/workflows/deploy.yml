@@ -155,7 +155,11 @@ jobs:
           [ "$OG" = "200" ] || { echo "::error::/og.jpg HTTP ${OG}"; exit 1; }
           CL=$(curl -s -o /dev/null -w '%{http_code}' -m 10 http://localhost:3050/classic || echo 000)
           [ "$CL" = "301" ] || { echo "::error::/classic should 301, got ${CL}"; exit 1; }
-          echo "Version ${GIT_SHA} live; homepage + /tietosuoja + /selitys + /og.jpg + /classic resolve."
+          curl -sSf -m 10 http://localhost:3050/joulu | grep -c 'id="nayttamo"' >/dev/null \
+            || { echo "::error::/joulu missing #nayttamo"; exit 1; }
+          GLB=$(curl -s -o /dev/null -w '%{http_code}' -m 10 http://localhost:3050/joulu/enkelikello.glb || echo 000)
+          [ "$GLB" = "200" ] || { echo "::error::/joulu/enkelikello.glb HTTP ${GLB}"; exit 1; }
+          echo "Version ${GIT_SHA} live; homepage + /tietosuoja + /selitys + /joulu + /og.jpg + /classic resolve."
           REMOTE
         env:
           GIT_SHA: ${{ github.sha }}

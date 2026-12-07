@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fi" data-pohja="/joulu/" data-versio="202612072313">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rauhallista joulua – RK9</title>
+<meta name="description" content="Sytytä kynttilät, ja enkelikello alkaa soida.">
+<link rel="canonical" href="https://rk9.fi/joulu">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rk9.fi/joulu">
+<meta property="og:title" content="Rauhallista joulua – RK9">
+<meta property="og:description" content="Sytytä kynttilät, ja enkelikello alkaa soida.">
+<meta property="og:image" content="https://rk9.fi/joulu/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0908">
+<link rel="preload" href="/joulu/cormorant-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face {
+    font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap;
+    src: url("/joulu/cormorant-garamond-600.woff2") format("woff2");
+  }
+  :root {
+    --tausta: #0c0908;
+    --teksti: #efe2d2;
+    --himmea: #a8988a;
+    --kupari: #d58a5e;
+    --viiva: rgba(239, 226, 210, 0.22);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--tausta); color: var(--teksti); }
+  body { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; overflow: hidden; }
+  #nayttamo { position: fixed; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; }
+  .tervehdys {
+    position: fixed; left: clamp(16px, 5vw, 64px); bottom: clamp(20px, 6vh, 64px);
+    pointer-events: none;
+  }
+  h1 {
+    font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600;
+    font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 0.95; margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .allekirjoitus {
+    margin: 0.55rem 0 0 0.15rem; font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.15rem; color: var(--himmea); letter-spacing: 0.02em;
+  }
+  /* Kulmakuvakkeet: ei kehystä, 44 px kosketusalue. */
+  .kuvake {
+    position: fixed; top: clamp(10px, 3vh, 28px); width: 48px; height: 48px;
+    display: grid; place-items: center; padding: 0; border: 0; border-radius: 3px;
+    background: transparent; color: var(--himmea); cursor: pointer;
+    transition: color .25s, background .25s;
+  }
+  .kuvake svg { width: 26px; height: 26px; overflow: visible; }
+  .kuvake:hover, .kuvake:focus-visible { color: var(--teksti); background: rgba(239, 226, 210, 0.06); outline: none; }
+  .kuvake:focus-visible { box-shadow: 0 0 0 1px var(--kupari); }
+  #sytyta { left: clamp(6px, 3vw, 52px); }
+  #aani { right: clamp(6px, 3vw, 52px); }
+  #sytyta .tayte { fill: transparent; transition: fill .4s; }
+  #sytyta[aria-pressed="true"] { color: var(--kupari); }
+  #sytyta[aria-pressed="true"] .tayte { fill: currentColor; }
+  #sytyta .sisa { fill: transparent; transition: fill .4s, stroke .4s; }
+  #sytyta[aria-pressed="true"] .sisa { fill: #f7d9b0; stroke: #f7d9b0; }
+  #aani .mykistetty { display: none; }
+  #aani[aria-pressed="false"] .aallot { display: none; }
+  #aani[aria-pressed="false"] .mykistetty { display: inline; }
+  /* Liekki sykkii hiljaa, kunnes kynttilät on sytytetty kerran. */
+  #sytyta.kutsuu { animation: kutsu 2.4s ease-in-out infinite; }
+  @keyframes kutsu { 0%, 100% { color: var(--himmea); } 50% { color: var(--kupari); } }
+  @media (prefers-reduced-motion: reduce) { #sytyta.kutsuu { animation: none; color: var(--kupari); } }
+  .vihje { position: fixed; top: clamp(22px, 4vh, 40px); left: 72px; right: 72px; text-align: center; color: var(--himmea);
+    font-size: 0.9rem; line-height: 1.35; opacity: 0; transition: opacity 1.2s; pointer-events: none; }
+  .vihje.nakyy { opacity: 0.85; }
+  .lataus { position: fixed; inset: 0; display: grid; place-items: center; color: var(--himmea);
+    font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.3rem; transition: opacity .4s; }
+  .lataus.piilossa { opacity: 0; pointer-events: none; }
+  .virhe { color: var(--teksti); max-width: 26rem; text-align: center; padding: 16px; }
+  @media (max-width: 640px) {
+    .tervehdys { bottom: 22px; }
+    .vihje { font-size: 0.85rem; }
+  }
+</style>
+</head>
+<body>
+<canvas id="nayttamo" aria-label="Kuparinen enkelikello, jota voi kääntää vetämällä"></canvas>
+<div class="lataus" id="lataus">Kello haetaan ullakolta…</div>
+<div class="vihje" id="vihje">Sytytä kynttilät liekistä tai napauttamalla kynttilää. Vedä kääntääksesi kelloa.</div>
+
+<button class="kuvake kutsuu" id="sytyta" type="button" aria-pressed="false" aria-label="Sytytä kynttilät" title="Sytytä kynttilät">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+    <path class="tayte" d="M12 21.5c-3.4 0-6-2.6-6-6 0-3.5 2.5-5.4 3.8-8.4.5 1.7 1.4 2.7 2.5 3.1-.1-3 .9-5.6 2.6-7.7.3 3.4 3.1 6.2 3.1 11.1 0 4.6-2.6 7.9-6 7.9z"/>
+    <path class="sisa" d="M12 21.5c-1.5 0-2.7-1.2-2.7-2.8 0-1.8 1.4-2.9 2.7-4.8 1.3 1.9 2.7 3 2.7 4.8 0 1.6-1.2 2.8-2.7 2.8z"/>
+  </svg>
+</button>
+<button class="kuvake" id="aani" type="button" aria-pressed="true" aria-label="Mykistä ääni" title="Mykistä ääni">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+    <path d="M3.5 9.5h3.5l5-4v13l-5-4H3.5z"/>
+    <g class="aallot"><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18.3 6.5a8 8 0 0 1 0 11"/></g>
+    <g class="mykistetty"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g>
+  </svg>
+</button>
+
+<section class="tervehdys">
+  <h1>Rauhallista joulua</h1>
+  <div class="allekirjoitus">RK9</div>
+</section>
+
+<script type="module" src="/joulu/kello.min.js?v=202612072313"></script>
+</body>
+</html>
