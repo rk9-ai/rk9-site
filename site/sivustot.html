@@ -50,64 +50,133 @@
     ]
   }
   </script>
+  <link rel="preload" href="/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
   <style>
+    /* Brand tokens and fonts match the homepage (site/index.html). */
+    @font-face{font-family:'Geist';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geist-var.woff2) format('woff2')}
+    @font-face{font-family:'Geist Mono';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geist-mono-var.woff2) format('woff2')}
     :root{
-      --bg:#06080D; --bg2:#0C0F16; --ink:#EDEFF4; --soft:#A9B1C3; --dim:#8A93A8;
+      --bg:#06080D; --bg2:#0C0F16; --ink:#EDEFF4; --soft:#9BA3B5; --dim:#8A93A8;
       --ice:#A5C4FF; --sun:#F0B97C; --rule:rgba(165,196,255,.14);
+      --f-b:'Geist',ui-sans-serif,system-ui,sans-serif;
+      --f-m:'Geist Mono',ui-monospace,monospace;
+      --ease:cubic-bezier(.16,1,.3,1);
     }
     *{margin:0;padding:0;box-sizing:border-box}
-    body{background:var(--bg);color:var(--ink);
-      font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;
-      font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+    html{scroll-behavior:smooth;scroll-padding-top:80px}
+    body{background:var(--bg);color:var(--ink);font-family:var(--f-b);font-weight:400;
+      font-size:17px;line-height:1.6;letter-spacing:-.005em;-webkit-font-smoothing:antialiased}
     ::selection{background:var(--sun);color:var(--bg)}
-    a{color:var(--ice)}
+    a{color:var(--ice);text-underline-offset:3px}
     a:hover{color:var(--sun)}
-    :focus-visible{outline:2px solid var(--ice);outline-offset:3px}
-    .skip{position:absolute;left:-999px;top:8px;background:var(--ice);color:var(--bg);padding:8px 14px;z-index:10}
-    .skip:focus{left:8px}
-    header.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;
-      max-width:48rem;margin:0 auto;padding:20px 6vw;border-bottom:1px solid var(--rule)}
-    header.bar a.brand{color:var(--ink);text-decoration:none;font-weight:600;letter-spacing:.04em}
-    header.bar nav{display:flex;gap:18px;font-size:14px}
-    header.bar nav a{text-decoration:none;color:var(--soft)}
-    header.bar nav a:hover,header.bar nav a[aria-current="page"]{color:var(--ink)}
-    header.bar nav a[aria-current="page"]{border-bottom:1px solid var(--sun)}
-    .wrap{max-width:40rem;margin:0 auto;padding:7vh 6vw 10vh}
-    h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;
-      font-size:clamp(1.9rem,5.5vw,2.9rem);line-height:1.12;margin-bottom:22px;text-wrap:balance}
-    h2{font-family:Georgia,serif;font-weight:400;font-size:1.4rem;margin:44px 0 10px}
-    p,li{color:var(--soft);max-width:36rem}
-    p+p{margin-top:12px}
-    ul{margin:8px 0 0 1.2em}
-    li{margin-bottom:6px}
-    .cta{display:inline-block;margin-top:22px;padding:13px 20px;border-radius:4px;
-      background:var(--ice);color:var(--bg);font-weight:600;text-decoration:none}
-    .cta:hover{background:var(--sun);color:var(--bg)}
-    li strong{color:var(--ink);font-weight:600}
-    details{border-top:1px solid var(--rule);padding:12px 0}
+    :focus-visible{outline:2px solid var(--ice);outline-offset:3px;border-radius:2px}
+    .skip{position:fixed;top:-60px;left:16px;z-index:200;background:var(--ice);color:var(--bg);
+      padding:8px 14px;font-family:var(--f-m);font-size:12px;transition:top .2s}
+    .skip:focus{top:12px}
+
+    header.bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+      gap:16px;padding:16px 24px;background:rgba(6,8,13,.94);border-bottom:1px solid var(--rule)}
+    .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;
+      font-family:var(--f-m);font-size:13px;letter-spacing:.12em;font-weight:500}
+    .brand:hover{color:var(--ink)}
+    .brand svg{display:block}
+    header.bar nav{display:flex;align-items:center;gap:6px}
+    header.bar nav a{font-family:var(--f-m);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+      color:var(--soft);text-decoration:none;padding:8px 10px;border-radius:3px;transition:color .25s}
+    header.bar nav a:hover{color:var(--ink)}
+    header.bar nav a[aria-current="page"]{color:var(--ink)}
+    header.bar nav a[aria-current="page"]::after{content:"";display:inline-block;width:6px;height:6px;
+      border-radius:50%;background:var(--sun);margin-left:7px;vertical-align:1px}
+    header.bar nav .sep{width:1px;height:14px;background:var(--rule);margin:0 4px}
+
+    .wrap{max-width:1200px;margin:0 auto;padding:14vh 6vw 12vh}
+    .wrap>*{max-width:40rem}
+    .display{font-family:var(--f-b);font-weight:800;letter-spacing:-.035em;text-wrap:balance}
+    h1{font-weight:800;letter-spacing:-.035em;line-height:1;text-wrap:balance;
+      font-size:clamp(2.5rem,5.6vw,4.6rem);margin-bottom:28px;max-width:52rem!important}
+    h2{font-weight:800;letter-spacing:-.03em;line-height:1.05;text-wrap:balance;
+      font-size:clamp(1.8rem,3.4vw,2.8rem);margin:12vh 0 22px}
+    .wrap>h1+p{font-size:clamp(1.1rem,1.55vw,1.35rem);line-height:1.5}
+    p{color:var(--soft);max-width:36rem}
+    p+p{margin-top:14px}
+    strong{color:var(--ink);font-weight:600}
+
+    /* lists: the homepage "steps" rule — a thin left rule per item */
+    ul{list-style:none;margin-top:24px;display:grid;gap:4px}
+    li{color:var(--soft);padding:9px 0 9px 20px;border-left:2px solid var(--rule);transition:border-color .3s}
+    li:hover{border-left-color:var(--sun)}
+    li strong{display:block;font-weight:700;font-size:1.15rem;letter-spacing:-.02em;line-height:1.25;margin-bottom:3px}
+    ul+p{margin-top:24px}
+
+    .btn{display:inline-flex;align-items:center;gap:10px;margin-top:34px;font-family:var(--f-b);
+      font-size:15px;font-weight:600;letter-spacing:-.005em;text-decoration:none;
+      padding:13px 20px;border-radius:4px;border:1px solid var(--ice);color:var(--bg);background:var(--ice);
+      transition:background .3s,border-color .3s,color .3s}
+    .btn:hover{background:var(--sun);border-color:var(--sun);color:var(--bg)}
+    .btn .arr{transition:transform .3s var(--ease)}
+    .btn:hover .arr{transform:translateX(4px)}
+
+    details{border-top:1px solid var(--rule);padding:16px 0}
     details:last-of-type{border-bottom:1px solid var(--rule)}
-    summary{cursor:pointer;color:var(--ink);font-weight:500}
-    details p{margin-top:8px}
-    .en{margin-top:72px;padding-top:36px;border-top:1px solid var(--rule)}
-    footer{max-width:48rem;margin:0 auto;padding:0 6vw 10vh;font-size:13px;color:var(--dim);line-height:1.9}
-    footer a{color:var(--soft)}
+    summary{cursor:pointer;color:var(--ink);font-weight:700;font-size:1.1rem;letter-spacing:-.015em;
+      list-style:none;display:flex;justify-content:space-between;gap:16px}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:"+";font-family:var(--f-m);font-weight:400;color:var(--ice);transition:transform .3s var(--ease)}
+    details[open] summary::after{transform:rotate(45deg)}
+    summary:hover{color:var(--sun)}
+    details p{margin-top:10px}
+    h2+details{margin-top:8px}
+
+    .en{margin-top:16vh;padding-top:6vh;border-top:1px solid var(--rule);max-width:none!important}
+    .en>*{max-width:40rem}
+    .en>h1{margin-top:4vh}
+
+    footer{text-align:center;padding:0 6vw 12vh;font-family:var(--f-m);font-size:10.5px;
+      letter-spacing:.1em;color:var(--dim);line-height:1.9}
+    footer p{max-width:none}
+    footer a{color:var(--dim);text-decoration:underline}
+    footer a:hover{color:var(--sun)}
+
+    @media(max-width:620px){
+      header.bar{padding:14px 16px}
+      header.bar nav a{padding:8px 6px}
+      .wrap{padding:9vh 16px 10vh}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{transition:none!important}
+    }
   </style>
 </head>
 <body>
   <a class="skip" href="#main">Siirry sisältöön</a>
   <header class="bar">
-    <a class="brand" href="/">RK9&nbsp;AI</a>
+    <a class="brand" href="/" aria-label="RK9 AI, etusivu">
+    <svg width="22" height="22" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+      <circle cx="4" cy="4" r="1.4" stroke="#A5C4FF" stroke-width="1.2"/>
+      <circle cx="13" cy="4" r="1.4" stroke="#A5C4FF" stroke-width="1.2"/>
+      <circle cx="22" cy="4" r="2.4" fill="#F0B97C"/>
+      <circle cx="4" cy="13" r="1.4" stroke="#A5C4FF" stroke-width="1.2"/>
+      <circle cx="13" cy="13" r="2.4" fill="#EDEFF4"/>
+      <circle cx="22" cy="13" r="1.4" stroke="#A5C4FF" stroke-width="1.2"/>
+      <circle cx="4" cy="22" r="1.4" stroke="#A5C4FF" stroke-width="1.2"/>
+      <circle cx="13" cy="22" r="1.4" stroke="#A5C4FF" stroke-width="1.2"/>
+      <circle cx="22" cy="22" r="1.4" stroke="#A5C4FF" stroke-width="1.2"/>
+    </svg>
+      RK9&nbsp;AI
+    </a>
     <nav aria-label="Sivuston navigaatio">
-      <a href="/sivustot" aria-current="page">Sivustot</a>
       <a href="/">Etusivu</a>
-      <a href="#english" lang="en">English</a>
+      <a href="/sivustot" aria-current="page">Sivustot</a>
+      <span class="sep" aria-hidden="true"></span>
+      <a href="#english" lang="en">EN</a>
     </nav>
   </header>
 
   <main class="wrap" id="main">
     <h1>Teemme yrityksellesi verkkosivuston ja ylläpidämme sitä sovittuun kuukausihintaan.</h1>
     <p>Sinä kerrot, mitä yritys tekee. Me rakennamme sivuston, julkaisemme sen ja hoidamme sen jälkeen tekniikan. Sinun ei tarvitse tietää, mikä on palvelin tai varmenne.</p>
-    <a class="cta plausible-event-name=sahkoposti_klikattu" href="mailto:mikko-ville.lahti@rk9.fi?subject=Tarjouspyynt%C3%B6%3A%20sivusto%20ja%20yll%C3%A4pito">Pyydä tarjous</a>
+    <a class="btn plausible-event-name=sahkoposti_klikattu" href="mailto:mikko-ville.lahti@rk9.fi?subject=Tarjouspyynt%C3%B6%3A%20sivusto%20ja%20yll%C3%A4pito">Pyydä tarjous <span class="arr" aria-hidden="true">→</span></a>
 
     <h2>Mitä ylläpito sisältää</h2>
     <ul>
@@ -123,12 +192,12 @@
     <p>Kerromme hinnan, kun tiedämme, mitä tarvitset. Saat kiinteän hinnan kirjallisena ennen kuin aloitamme työn. Ylläpito maksaa sovitun kuukausihinnan.</p>
     <p>Teemme esimerkiksi näitä:</p>
     <ul>
-      <li><strong>Perussivu.</strong> 3–5 sivua: palvelut, yhteystiedot ja yhteydenottolomake. Hakukoneet osaavat lukea sivun rakenteen.</li>
-      <li><strong>Yrityssivusto.</strong> 6–12 sivua, lomake, hinnasto ja usein kysytyt kysymykset. Mukana on kävijätilasto ilman evästeitä. Opastamme sinut päivittämään sisältöä itse.</li>
-      <li><strong>Räätälöity.</strong> Lomakkeet ja liitteet, tietoturvadokumentit tai saavutettavuusseloste. Laajuus sovitaan tarjouksessa.</li>
+      <li><strong>Perussivu</strong> 3–5 sivua: palvelut, yhteystiedot ja yhteydenottolomake. Hakukoneet osaavat lukea sivun rakenteen.</li>
+      <li><strong>Yrityssivusto</strong> 6–12 sivua, lomake, hinnasto ja usein kysytyt kysymykset. Mukana on kävijätilasto ilman evästeitä. Opastamme sinut päivittämään sisältöä itse.</li>
+      <li><strong>Räätälöity</strong> Lomakkeet ja liitteet, tietoturvadokumentit tai saavutettavuusseloste. Laajuus sovitaan tarjouksessa.</li>
     </ul>
     <p>Jos haluat myöhemmin lisää, kerromme hinnan ennen kuin teemme työn.</p>
-    <a class="cta plausible-event-name=sahkoposti_klikattu" href="mailto:mikko-ville.lahti@rk9.fi?subject=Tarjouspyynt%C3%B6%3A%20sivusto%20ja%20yll%C3%A4pito">Pyydä tarjous</a>
+    <a class="btn plausible-event-name=sahkoposti_klikattu" href="mailto:mikko-ville.lahti@rk9.fi?subject=Tarjouspyynt%C3%B6%3A%20sivusto%20ja%20yll%C3%A4pito">Pyydä tarjous <span class="arr" aria-hidden="true">→</span></a>
 
     <h2>Kuka tekee</h2>
     <p>RK9 AI OY, Forssa. Y-tunnus 3612536-6. Työn tekee tekoälyavusteisesti, ja siitä vastaa perustaja Mikko-Ville Lahti. Palvelemme yrityksiä Kanta-Hämeessä ja etänä muualla Suomessa. Rakennamme ja operoimme myös omia palveluja, esimerkiksi <a href="https://saatavilla.fi">Saatavilla</a>, <a href="https://sunspot.fi">Sunspot</a> ja <a href="https://ololla.fi">Ololla</a>.</p>
@@ -173,12 +242,12 @@
 
     <h2>Ota yhteyttä</h2>
     <p>Kerro lyhyesti, mitä yrityksesi tekee ja millainen sivusto tarvitaan. Pyrimme vastaamaan 1–2 arkipäivässä; tarkka vasteaika kirjataan sopimukseen.</p>
-    <a class="cta plausible-event-name=sahkoposti_klikattu" href="mailto:mikko-ville.lahti@rk9.fi?subject=Tarjouspyynt%C3%B6%3A%20sivusto%20ja%20yll%C3%A4pito">Pyydä tarjous</a>
+    <a class="btn plausible-event-name=sahkoposti_klikattu" href="mailto:mikko-ville.lahti@rk9.fi?subject=Tarjouspyynt%C3%B6%3A%20sivusto%20ja%20yll%C3%A4pito">Pyydä tarjous <span class="arr" aria-hidden="true">→</span></a>
 
     <div class="en" id="english" lang="en">
       <h1>We build your business a website and run it for an agreed monthly price.</h1>
       <p>You tell us what your business does. We build and publish the site, then take care of the technical side. You do not need to know what a server or a certificate is.</p>
-      <a class="cta plausible-event-name=sahkoposti_klikattu" href="mailto:mikko-ville.lahti@rk9.fi?subject=Quote%20request%3A%20website%20and%20maintenance">Request a quote</a>
+      <a class="btn plausible-event-name=sahkoposti_klikattu" href="mailto:mikko-ville.lahti@rk9.fi?subject=Quote%20request%3A%20website%20and%20maintenance">Request a quote <span class="arr" aria-hidden="true">→</span></a>
 
       <h2>What maintenance includes</h2>
       <ul>
@@ -193,12 +262,12 @@
       <p>We tell you the price once we know what you need. You get a fixed price in writing before we start. Maintenance costs an agreed monthly price.</p>
       <p>Examples of what we build:</p>
       <ul>
-        <li><strong>Basic site.</strong> 3–5 pages: services, contact details and a contact form. Search engines can read the site structure.</li>
-        <li><strong>Business site.</strong> 6–12 pages, a form, a price list and an FAQ. Cookie-free visitor statistics are included. We show you how to update the content yourself.</li>
-        <li><strong>Custom.</strong> Forms and attachments, security documents or an accessibility statement. The scope is agreed in a quote.</li>
+        <li><strong>Basic site</strong> 3–5 pages: services, contact details and a contact form. Search engines can read the site structure.</li>
+        <li><strong>Business site</strong> 6–12 pages, a form, a price list and an FAQ. Cookie-free visitor statistics are included. We show you how to update the content yourself.</li>
+        <li><strong>Custom</strong> Forms and attachments, security documents or an accessibility statement. The scope is agreed in a quote.</li>
       </ul>
       <p>If you want more later, we tell you the price before we do the work.</p>
-      <a class="cta plausible-event-name=sahkoposti_klikattu" href="mailto:mikko-ville.lahti@rk9.fi?subject=Quote%20request%3A%20website%20and%20maintenance">Request a quote</a>
+      <a class="btn plausible-event-name=sahkoposti_klikattu" href="mailto:mikko-ville.lahti@rk9.fi?subject=Quote%20request%3A%20website%20and%20maintenance">Request a quote <span class="arr" aria-hidden="true">→</span></a>
 
       <h2>Who does the work</h2>
       <p>RK9 AI OY, Forssa, Finland. Business ID 3612536-6. The work is AI-assisted, and founder Mikko-Ville Lahti is responsible for it. We serve businesses in Kanta-Häme and remotely elsewhere in Finland. We also build and run our own services, such as <a href="https://saatavilla.fi">Saatavilla</a>, <a href="https://sunspot.fi">Sunspot</a> and <a href="https://ololla.fi">Ololla</a>.</p>
@@ -243,7 +312,7 @@
 
       <h2>Get in touch</h2>
       <p>Tell us briefly what your business does and what kind of site you need. We aim to reply within 1–2 business days; the exact response time is written into the contract.</p>
-      <a class="cta plausible-event-name=sahkoposti_klikattu" href="mailto:mikko-ville.lahti@rk9.fi?subject=Quote%20request%3A%20website%20and%20maintenance">Request a quote</a>
+      <a class="btn plausible-event-name=sahkoposti_klikattu" href="mailto:mikko-ville.lahti@rk9.fi?subject=Quote%20request%3A%20website%20and%20maintenance">Request a quote <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </main>
 
