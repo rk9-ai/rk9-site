@@ -30,6 +30,7 @@
         "url": "https://rk9.fi/",
         "taxID": "3612536-6",
         "email": "mikko-ville.lahti@rk9.fi",
+        "telephone": "+358454905460",
         "address": {"@type": "PostalAddress", "addressLocality": "Forssa", "addressCountry": "FI"},
         "founder": {"@type": "Person", "name": "Mikko-Ville Lahti"}
       },
@@ -42,6 +43,7 @@
         "description": "Pienyrityksen verkkosivuston tekeminen ja ylläpito sovittuun kuukausihintaan.",
         "taxID": "3612536-6",
         "email": "mikko-ville.lahti@rk9.fi",
+        "telephone": "+358454905460",
         "address": {"@type": "PostalAddress", "addressLocality": "Forssa", "addressCountry": "FI"},
         "areaServed": {"@type": "AdministrativeArea", "name": "Kanta-Häme"},
         "parentOrganization": {"@id": "https://rk9.fi/#organization"},
@@ -115,6 +117,11 @@
     .btn:hover{background:var(--sun);border-color:var(--sun);color:var(--bg)}
     .btn .arr{transition:transform .3s var(--ease)}
     .btn:hover .arr{transform:translateX(4px)}
+    /* phone link under the quote button: secondary to the button, but a full tap target on mobile */
+    .call{margin-top:14px;font-size:15px}
+    .call a{display:inline-block;padding:10px 2px;margin:-10px 0;color:var(--ink);font-weight:600;
+      font-variant-numeric:tabular-nums;white-space:nowrap}
+    .call a:hover{color:var(--sun)}
 
     details{border-top:1px solid var(--rule);padding:16px 0}
     details:last-of-type{border-bottom:1px solid var(--rule)}
@@ -177,6 +184,7 @@
     <h1>Teemme yrityksellesi verkkosivuston ja ylläpidämme sitä sovittuun kuukausihintaan.</h1>
     <p>Sinä kerrot, mitä yritys tekee. Me rakennamme sivuston, julkaisemme sen ja hoidamme sen jälkeen tekniikan. Sinun ei tarvitse tietää, mikä on palvelin tai varmenne.</p>
     <a class="btn plausible-event-name=sahkoposti_klikattu" href="mailto:mikko-ville.lahti@rk9.fi?subject=Tarjouspyynt%C3%B6%3A%20sivusto%20ja%20yll%C3%A4pito">Pyydä tarjous <span class="arr" aria-hidden="true">→</span></a>
+    <p class="call">tai soita <a class="plausible-event-name=soitto_klikattu" href="tel:+358454905460">045 490 5460</a></p>
 
     <h2>Mitä ylläpito sisältää</h2>
     <ul>
@@ -243,11 +251,13 @@
     <h2>Ota yhteyttä</h2>
     <p>Kerro lyhyesti, mitä yrityksesi tekee ja millainen sivusto tarvitaan. Pyrimme vastaamaan 1–2 arkipäivässä; tarkka vasteaika kirjataan sopimukseen.</p>
     <a class="btn plausible-event-name=sahkoposti_klikattu" href="mailto:mikko-ville.lahti@rk9.fi?subject=Tarjouspyynt%C3%B6%3A%20sivusto%20ja%20yll%C3%A4pito">Pyydä tarjous <span class="arr" aria-hidden="true">→</span></a>
+    <p class="call">tai soita <a class="plausible-event-name=soitto_klikattu" href="tel:+358454905460">045 490 5460</a></p>
 
     <div class="en" id="english" lang="en">
       <h1>We build your business a website and run it for an agreed monthly price.</h1>
       <p>You tell us what your business does. We build and publish the site, then take care of the technical side. You do not need to know what a server or a certificate is.</p>
       <a class="btn plausible-event-name=sahkoposti_klikattu" href="mailto:mikko-ville.lahti@rk9.fi?subject=Quote%20request%3A%20website%20and%20maintenance">Request a quote <span class="arr" aria-hidden="true">→</span></a>
+      <p class="call">or call <a class="plausible-event-name=soitto_klikattu" href="tel:+358454905460">+358 45 490 5460</a></p>
 
       <h2>What maintenance includes</h2>
       <ul>
@@ -313,6 +323,7 @@
       <h2>Get in touch</h2>
       <p>Tell us briefly what your business does and what kind of site you need. We aim to reply within 1–2 business days; the exact response time is written into the contract.</p>
       <a class="btn plausible-event-name=sahkoposti_klikattu" href="mailto:mikko-ville.lahti@rk9.fi?subject=Quote%20request%3A%20website%20and%20maintenance">Request a quote <span class="arr" aria-hidden="true">→</span></a>
+      <p class="call">or call <a class="plausible-event-name=soitto_klikattu" href="tel:+358454905460">+358 45 490 5460</a></p>
     </div>
   </main>
 
