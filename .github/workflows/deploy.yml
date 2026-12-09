@@ -159,7 +159,11 @@ jobs:
             || { echo "::error::/joulu missing #nayttamo"; exit 1; }
           GLB=$(curl -s -o /dev/null -w '%{http_code}' -m 10 http://localhost:3050/joulu/enkelikello.glb || echo 000)
           [ "$GLB" = "200" ] || { echo "::error::/joulu/enkelikello.glb HTTP ${GLB}"; exit 1; }
-          echo "Version ${GIT_SHA} live; homepage + /tietosuoja + /selitys + /joulu + /og.jpg + /classic resolve."
+          curl -sSf -m 10 http://localhost:3050/tyot/onni-ja-alma | grep -c 'id="main"' >/dev/null \
+            || { echo "::error::/tyot/onni-ja-alma missing"; exit 1; }
+          SHOT=$(curl -s -o /dev/null -w '%{http_code}' -m 10 http://localhost:3050/tyot/onni-ja-alma-mobiili.webp || echo 000)
+          [ "$SHOT" = "200" ] || { echo "::error::/tyot/onni-ja-alma-mobiili.webp HTTP ${SHOT}"; exit 1; }
+          echo "Version ${GIT_SHA} live; homepage + /tietosuoja + /selitys + /joulu + /tyot/onni-ja-alma + /og.jpg + /classic resolve."
           REMOTE
         env:
           GIT_SHA: ${{ github.sha }}

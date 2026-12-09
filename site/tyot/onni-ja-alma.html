@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Onni ja Alma: kotihoitoyrityksen verkkosivusto — RK9 AI OY</title>
+  <meta name="description" content="Teimme forssalaiselle Onni ja Alma koti- ja hoivapalveluille verkkosivuston onnialma.fi ja ylläpidämme sitä. Mitä teimme ja mitä mittasimme 9.12.2026.">
+  <link rel="canonical" href="https://rk9.fi/tyot/onni-ja-alma">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#06080D">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="RK9 AI OY">
+  <meta property="og:url" content="https://rk9.fi/tyot/onni-ja-alma">
+  <meta property="og:title" content="Onni ja Alma: kotihoitoyrityksen verkkosivusto — RK9 AI OY">
+  <meta property="og:description" content="Verkkosivusto ja ylläpito forssalaiselle kotihoitoyritykselle.">
+  <meta property="og:image" content="https://rk9.fi/og.jpg">
+  <meta property="og:locale" content="fi_FI">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='4' cy='4' r='1.4' stroke='%23000' stroke-width='1.2' fill='none'/%3E%3Ccircle cx='22' cy='4' r='2.4' fill='%23F0B97C'/%3E%3Ccircle cx='13' cy='13' r='2.4' fill='%23000'/%3E%3C/svg%3E">
+  <script defer data-domain="rk9.fi" src="https://stats.rk9.fi/js/script.tagged-events.outbound-links.js"></script>
+  <link rel="preload" href="/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* Brand tokens and fonts match the homepage (site/index.html). */
+    @font-face{font-family:'Geist';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geist-var.woff2) format('woff2')}
+    @font-face{font-family:'Geist Mono';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geist-mono-var.woff2) format('woff2')}
+    :root{
+      --bg:#06080D; --bg2:#0C0F16; --ink:#EDEFF4; --soft:#9BA3B5; --dim:#8A93A8;
+      --ice:#A5C4FF; --sun:#F0B97C; --rule:rgba(165,196,255,.14);
+      --f-b:'Geist',ui-sans-serif,system-ui,sans-serif;
+      --f-m:'Geist Mono',ui-monospace,monospace;
+      --ease:cubic-bezier(.16,1,.3,1);
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:80px}
+    body{background:var(--bg);color:var(--ink);font-family:var(--f-b);font-weight:400;
+      font-size:17px;line-height:1.6;letter-spacing:-.005em;-webkit-font-smoothing:antialiased}
+    ::selection{background:var(--sun);color:var(--bg)}
+    a{color:var(--ice);text-underline-offset:3px}
+    a:hover{color:var(--sun)}
+    :focus-visible{outline:2px solid var(--ice);outline-offset:3px;border-radius:2px}
+    .skip{position:fixed;top:-60px;left:16px;z-index:200;background:var(--ice);color:var(--bg);
+      padding:8px 14px;font-family:var(--f-m);font-size:12px;transition:top .2s}
+    .skip:focus{top:12px}
+
+    header.bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+      gap:16px;padding:16px 24px;background:rgba(6,8,13,.94);border-bottom:1px solid var(--rule)}
+    .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;
+      font-family:var(--f-m);font-size:13px;letter-spacing:.12em;font-weight:500}
+    .brand:hover{color:var(--ink)}
+    .brand svg{display:block}
+    header.bar nav{display:flex;align-items:center;gap:6px}
+    header.bar nav a{font-family:var(--f-m);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+      color:var(--soft);text-decoration:none;padding:8px 10px;border-radius:3px;transition:color .25s}
+    header.bar nav a:hover{color:var(--ink)}
+    header.bar nav a[aria-current="page"]{color:var(--ink)}
+    header.bar nav a[aria-current="page"]::after{content:"";display:inline-block;width:6px;height:6px;
+      border-radius:50%;background:var(--sun);margin-left:7px;vertical-align:1px}
+    header.bar nav .sep{width:1px;height:14px;background:var(--rule);margin:0 4px}
+
+    .wrap{max-width:1200px;margin:0 auto;padding:14vh 6vw 12vh}
+    .wrap>*{max-width:40rem}
+    .display{font-family:var(--f-b);font-weight:800;letter-spacing:-.035em;text-wrap:balance}
+    h1{font-weight:800;letter-spacing:-.035em;line-height:1;text-wrap:balance;
+      font-size:clamp(2.5rem,5.6vw,4.6rem);margin-bottom:28px;max-width:52rem!important}
+    h2{font-weight:800;letter-spacing:-.03em;line-height:1.05;text-wrap:balance;
+      font-size:clamp(1.8rem,3.4vw,2.8rem);margin:12vh 0 22px}
+    .wrap>h1+p{font-size:clamp(1.1rem,1.55vw,1.35rem);line-height:1.5}
+    p{color:var(--soft);max-width:36rem}
+    p+p{margin-top:14px}
+    strong{color:var(--ink);font-weight:600}
+
+    /* lists: the homepage "steps" rule — a thin left rule per item */
+    ul{list-style:none;margin-top:24px;display:grid;gap:4px}
+    li{color:var(--soft);padding:9px 0 9px 20px;border-left:2px solid var(--rule);transition:border-color .3s}
+    li:hover{border-left-color:var(--sun)}
+    li strong{display:block;font-weight:700;font-size:1.15rem;letter-spacing:-.02em;line-height:1.25;margin-bottom:3px}
+    ul+p{margin-top:24px}
+
+    .btn{display:inline-flex;align-items:center;gap:10px;margin-top:34px;font-family:var(--f-b);
+      font-size:15px;font-weight:600;letter-spacing:-.005em;text-decoration:none;
+      padding:13px 20px;border-radius:4px;border:1px solid var(--ice);color:var(--bg);background:var(--ice);
+      transition:background .3s,border-color .3s,color .3s}
+    .btn:hover{background:var(--sun);border-color:var(--sun);color:var(--bg)}
+    .btn .arr{transition:transform .3s var(--ease)}
+    .btn:hover .arr{transform:translateX(4px)}
+    /* phone link under the quote button: secondary to the button, but a full tap target on mobile */
+    .call{margin-top:14px;font-size:15px}
+    .call a{display:inline-block;padding:10px 2px;margin:-10px 0;color:var(--ink);font-weight:600;
+      font-variant-numeric:tabular-nums;white-space:nowrap}
+    .call a:hover{color:var(--sun)}
+
+    details{border-top:1px solid var(--rule);padding:16px 0}
+    details:last-of-type{border-bottom:1px solid var(--rule)}
+    summary{cursor:pointer;color:var(--ink);font-weight:700;font-size:1.1rem;letter-spacing:-.015em;
+      list-style:none;display:flex;justify-content:space-between;gap:16px}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:"+";font-family:var(--f-m);font-weight:400;color:var(--ice);transition:transform .3s var(--ease)}
+    details[open] summary::after{transform:rotate(45deg)}
+    summary:hover{color:var(--sun)}
+    details p{margin-top:10px}
+    h2+details{margin-top:8px}
+
+    .en{margin-top:16vh;padding-top:6vh;border-top:1px solid var(--rule);max-width:none!important}
+    .en>*{max-width:40rem}
+    .en>h1{margin-top:4vh}
+
+    footer{text-align:center;padding:0 6vw 12vh;font-family:var(--f-m);font-size:10.5px;
+      letter-spacing:.1em;color:var(--dim);line-height:1.9}
+    footer p{max-width:none}
+    footer a{color:var(--dim);text-decoration:underline}
+    footer a:hover{color:var(--sun)}
+
+    @media(max-width:620px){
+      header.bar{padding:14px 16px}
+      header.bar nav a{padding:8px 6px}
+      .wrap{padding:9vh 16px 10vh}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{transition:none!important}
+    }
+
+    /* case page: screenshots and the dated measurement table */
+    h1{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+    .lead{color:var(--ink)}
+    figure{margin-top:28px;max-width:40rem}
+    figure img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:4px;background:#F5EEE6}
+    figure.narrow{max-width:20rem}
+    figcaption{margin-top:10px;font-size:14px;color:var(--dim)}
+    .shots{display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px;max-width:none!important}
+    .shots figure{margin-top:28px}
+    .shots figure:last-child{flex:1 1 24rem}
+    table{margin-top:24px;border-collapse:collapse;width:100%;max-width:36rem;font-variant-numeric:tabular-nums}
+    caption{text-align:left;color:var(--soft);font-size:15px;padding-bottom:10px}
+    th,td{text-align:left;padding:10px 0;border-bottom:1px solid var(--rule);color:var(--soft);font-weight:400}
+    td{text-align:right;color:var(--ink);font-weight:700}
+    .note{font-size:15px;color:var(--dim)}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Siirry sisältöön</a>
+  <header class="bar">
+    <a class="brand" href="/" aria-label="RK9 AI, etusivu">
+    <svg width="22" height="22" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+      <circle cx="4" cy="4" r="1.4" stroke="#A5C4FF" stroke-width="1.2"/>
+      <circle cx="13" cy="4" r="1.4" stroke="#A5C4FF" stroke-width="1.2"/>
+      <circle cx="22" cy="4" r="2.4" fill="#F0B97C"/>
+      <circle cx="4" cy="13" r="1.4" stroke="#A5C4FF" stroke-width="1.2"/>
+      <circle cx="13" cy="13" r="2.4" fill="#EDEFF4"/>
+      <circle cx="22" cy="13" r="1.4" stroke="#A5C4FF" stroke-width="1.2"/>
+      <circle cx="4" cy="22" r="1.4" stroke="#A5C4FF" stroke-width="1.2"/>
+      <circle cx="13" cy="22" r="1.4" stroke="#A5C4FF" stroke-width="1.2"/>
+      <circle cx="22" cy="22" r="1.4" stroke="#A5C4FF" stroke-width="1.2"/>
+    </svg>
+      RK9&nbsp;AI
+    </a>
+    <nav aria-label="Sivuston navigaatio">
+      <a href="/">Etusivu</a>
+      <a href="/sivustot">Sivustot</a>
+    </nav>
+  </header>
+
+  <main class="wrap" id="main">
+    <h1>Onni ja Alma: verkkosivusto forssalaiselle kotihoitoyritykselle</h1>
+    <p class="lead">Onni ja Alma koti- ja hoivapalvelut on forssalainen perheyritys. Teimme yritykselle verkkosivuston <a href="https://onnialma.fi">onnialma.fi</a>, ja ylläpidämme sitä. Sivusto julkaistiin 20.11.2026.</p>
+    <p>Tämä on esimerkki räätälöidystä sivustosta: siinä on lomakkeita, liitetiedostoja ja saavutettavuusseloste.</p>
+
+    <div class="shots">
+      <figure class="narrow">
+        <img src="/tyot/onni-ja-alma-mobiili.webp" width="780" height="1400" alt="Onni ja Alman etusivun yläosa puhelimessa: otsikko, lyhyt esittely ja soittonappi." loading="lazy" decoding="async">
+        <figcaption>Etusivu puhelimessa.</figcaption>
+      </figure>
+      <figure>
+        <img src="/tyot/onni-ja-alma-palvelut.webp" width="1600" height="615" alt="Etusivun Palvelumme-osio tietokoneella: kotihoito ja hoiva, kotisairaanhoito ja tukipalvelut." loading="lazy" decoding="async">
+        <figcaption>Etusivun palveluosio tietokoneella. Kuvakaappaukset 9.12.2026.</figcaption>
+      </figure>
+    </div>
+
+    <h2>Mitä teimme</h2>
+    <ul>
+      <li><strong>Selkeä sivusto iäkkäille lukijoille</strong> Iso teksti, selkeä valikko ja soittonappi jokaisella sivulla.</li>
+      <li><strong>Sisällönhallinta yrittäjälle</strong> Yrittäjä päivittää itse tekstit, hinnaston, uutiset ja avoimet työpaikat.</li>
+      <li><strong>Palvelupyyntö ja työhakemus verkossa</strong> Hakemuksen liite tarkistetaan virustorjunnalla ennen tallennusta. Vanhat palvelupyynnöt ja hakemukset poistuvat automaattisesti sovitun ajan jälkeen.</li>
+      <li><strong>Saavutettavuus</strong> Sivusto tarkistetaan automaattisesti jokaisen ohjelmistopäivityksen jälkeen, ja sivustolla on saavutettavuusseloste.</li>
+      <li><strong>Hakukoneet</strong> Sivukartta ja rakenteinen tieto, joista hakukone lukee yrityksen palvelut, yhteystiedot ja palvelualueen.</li>
+      <li><strong>Palvelin Suomessa</strong> Sivusto ei aseta evästeitä. Kävijätilasto toimii ilman evästeitä. Tiedot varmuuskopioidaan joka yö.</li>
+    </ul>
+
+    <h2>Mittaukset 9.12.2026</h2>
+    <p>Mittasimme julkaistun sivuston itse 9.12.2026. Luvut koskevat sitä päivää. Sivusto muuttuu, kun yrittäjä päivittää sisältöä.</p>
+    <table>
+      <caption>Lighthouse 12.8, etusivu, mobiili. Kolmen ajon mediaani, asteikko 0–100.</caption>
+      <tbody>
+        <tr><th scope="row">Suorituskyky</th><td>93</td></tr>
+        <tr><th scope="row">Saavutettavuus</th><td>100</td></tr>
+        <tr><th scope="row">Parhaat käytännöt</th><td>100</td></tr>
+        <tr><th scope="row">Hakukoneoptimointi</th><td>100</td></tr>
+      </tbody>
+    </table>
+    <p>Saavutettavuustarkistus axe-core 4.14 (WCAG 2.2 AA -säännöt) viidellä sivulla: etusivu, palvelut, hinnasto, usein kysytyt ja yhteystiedot. Virheitä löytyi 0.</p>
+    <p class="note">Automaattinen tarkistus kattaa vain osan saavutettavuusvaatimuksista. Suorituskyvyn luku vaihtelee ajosta toiseen muutaman pisteen.</p>
+
+    <h2>Haluatko samanlaisen?</h2>
+    <p>Kerro lyhyesti, mitä yrityksesi tekee ja millainen sivusto tarvitaan. Lue myös, <a href="/sivustot">mitä sivusto ja ylläpito sisältävät</a>.</p>
+    <a class="btn plausible-event-name=sahkoposti_klikattu" href="mailto:mikko-ville.lahti@rk9.fi?subject=Tarjouspyynt%C3%B6%3A%20sivusto%20ja%20yll%C3%A4pito">Pyydä tarjous <span class="arr" aria-hidden="true">→</span></a>
+    <p class="call">tai soita <a class="plausible-event-name=soitto_klikattu" href="tel:+358454905460">045 490 5460</a></p>
+  </main>
+
+  <footer>
+    <p>© 2026 RK9 AI OY · Forssa · Y-tunnus 3612536-6<br>
+    <a href="/tietosuoja">Tietosuoja</a> ·
+    <a href="/php-haavoittuvuus">PHP-haavoittuvuus 10/2026</a> ·
+    <a href="https://saatavilla.fi">Saatavilla</a> ·
+    <a href="https://sunspot.fi">Sunspot</a> ·
+    <a href="https://ololla.fi">Ololla</a></p>
+  </footer>
+</body>
+</html>
