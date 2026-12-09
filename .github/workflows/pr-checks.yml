@@ -25,11 +25,14 @@ jobs:
           grep -q 'id="stage"' site/index.html
           grep -q 'Tietosuojaseloste' site/tietosuoja.html
           grep -q 'id="stage"' site/selitys.html
+          test -f site/tyot/onni-ja-alma.html
+          test -f site/tyot/onni-ja-alma-mobiili.webp
+          test -f site/tyot/onni-ja-alma-palvelut.webp
           # Fonts are inlined; no page may call Google Fonts (privacy).
           # (explicit if: set -e ignores a `!`-negated command)
-          if grep -l 'fonts.googleapis\|fonts.gstatic' site/*.html; then echo "Google Fonts reference found"; exit 1; fi
+          if grep -rl --include='*.html' 'fonts.googleapis\|fonts.gstatic' site; then echo "Google Fonts reference found"; exit 1; fi
           grep -q 'og:image' site/index.html
           grep -q '^Sitemap: https://rk9.fi/sitemap.xml$' site/robots.txt
           python3 -c "import xml.dom.minidom,sys; xml.dom.minidom.parse('site/sitemap.xml')"
           # Every sitemap URL must match a canonical declared by a page.
-          for u in $(grep -o '<loc>[^<]*' site/sitemap.xml | sed 's/<loc>//'); do grep -q "rel=\"canonical\" href=\"$u\"" site/*.html || { echo "no page declares canonical $u"; exit 1; }; done
+          for u in $(grep -o '<loc>[^<]*' site/sitemap.xml | sed 's/<loc>//'); do grep -rq --include='*.html' "rel=\"canonical\" href=\"$u\"" site || { echo "no page declares canonical $u"; exit 1; }; done
