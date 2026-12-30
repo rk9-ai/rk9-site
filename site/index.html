@@ -237,7 +237,7 @@ h2.display{font-size:clamp(2.2rem,4.6vw,4rem)}
 .work-panel .push{margin-left:auto}
 @media(max-width:980px){.work-panel .push{margin-left:0}}
 
-/* proof — one number (the particle "3" on desktop), three names */
+/* proof — one number (the particle "4" on desktop), four names */
 .proof{list-style:none;margin-top:36px;max-width:34rem}
 .proof li{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;
   border-top:1px solid var(--rule);padding:14px 0}
@@ -437,7 +437,7 @@ body.finecursor #explainer button{cursor:pointer}
     </div>
   </section>
 
-  <!-- 4–6 · WORK -->
+  <!-- 4–7 · WORK -->
   <div id="tyot">
     <section class="work-panel sec" id="tyo-sunspot" data-scene="4" data-label="Sunspot|Sunspot">
       <div class="wrap">
@@ -478,7 +478,7 @@ body.finecursor #explainer button{cursor:pointer}
           <h3 class="rv" data-d="1">Raami</h3>
           <span class="tag rv" data-d="2" data-i="work.raami.tag">Asiakirjaskanneri</span>
           <p class="rv" data-d="3" data-i="work.raami.desc">Kuitit ja paperit PDF:ksi puhelimessa. Ei tiliä, ei mainoksia.</p>
-          <a class="work-link rv" data-d="4" href="/raami">
+          <a class="work-link rv" data-d="4" href="/raami" id="raamilink">
             rk9.fi/raami <span aria-hidden="true">→</span></a>
           <p class="rv" data-d="4" style="margin-top:34px;font-family:var(--f-m);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)" data-i="work.tail">Seuraava tuote on aina tekeillä.</p>
         </div>
@@ -486,7 +486,7 @@ body.finecursor #explainer button{cursor:pointer}
     </section>
   </div>
 
-  <!-- 7 · PROOF -->
+  <!-- 8 · PROOF -->
   <section class="sec" id="naytto" data-scene="8" data-label="Näyttö|Proof">
     <div class="wrap">
       <div class="half rev">
@@ -503,7 +503,7 @@ body.finecursor #explainer button{cursor:pointer}
     </div>
   </section>
 
-  <!-- 8 · ONE -->
+  <!-- 9 · ONE -->
   <section class="sec" id="yhteys" data-scene="9" data-label="Yhteys|Contact" aria-labelledby="fintitle">
     <div>
       <p class="founder rv">Mikko-Ville Lahti</p>
@@ -669,6 +669,7 @@ function applyLang(){
   document.getElementById("lang").textContent = LANG ? "FI" : "EN";
   document.getElementById("lang").setAttribute("aria-label",
     LANG ? "Vaihda kieli suomeksi" : "Switch language to English");
+  document.getElementById("raamilink").href = LANG ? "/raami#english" : "/raami";
   updateRailLabel(true);
 }
 document.getElementById("lang").addEventListener("click", () => { LANG = 1-LANG; applyLang(); measure(); });

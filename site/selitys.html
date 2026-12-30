@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RK9 AI — 30 sekunnissa</title>
-  <meta name="description" content="RK9 AI 30 sekunnissa: neljä tekijää ja yksi palvelu, yksi talo, sykli suunnittelusta tuotantoon ja kolme palvelua tuotannossa.">
+  <meta name="description" content="RK9 AI 30 sekunnissa: neljä tekijää ja yksi palvelu, yksi talo, sykli suunnittelusta tuotantoon ja neljä palvelua tuotannossa.">
   <link rel="canonical" href="https://rk9.fi/selitys">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#06080D">
@@ -95,7 +95,7 @@ a:hover{color:var(--sun)}
 .s4n{left:50%;width:42%;display:flex;gap:1.4cqw;align-items:baseline;border-top:1px solid var(--rule);padding-top:.9cqw}
 .s4n b{font-weight:800;font-size:max(13px,2.2cqw);letter-spacing:-.02em;min-width:11cqw}
 .s4n span{font-size:max(11px,1.35cqw);color:var(--soft)}
-#r1{top:57%}#r2{top:67%}#r3{top:77%}
+#r1{top:53%}#r2{top:62%}#r3{top:71%}#r4{top:80%}
 /* scene 5 */
 #s5n{left:10%;top:31%;font-family:var(--f-d);font-weight:400;font-size:9.2cqw;line-height:1;letter-spacing:-.01em;white-space:nowrap;margin:0}
 #s5r{left:10%;top:56%;font-size:max(12px,1.9cqw);color:var(--soft)}
@@ -142,7 +142,7 @@ html.port #s3fb{left:50%;top:68.75%;font-size:max(13px,4.6cqw);width:max(120px,4
 html.port #s4h{left:8%;top:50%;width:84%;font-size:8cqw}
 html.port .s4n{left:8%;width:84%;gap:3cqw;padding-top:1.6cqw}
 html.port .s4n b{font-size:max(13px,4.6cqw);min-width:26cqw}html.port .s4n span{font-size:max(11px,3cqw)}
-html.port #r1{top:63%}html.port #r2{top:69.5%}html.port #r3{top:76%}
+html.port #r1{top:62.5%}html.port #r2{top:68%}html.port #r3{top:73.5%}html.port #r4{top:79%}
 html.port #s5n{left:8%;top:22%;width:84%;font-size:18cqw;white-space:normal}
 html.port #s5r{left:8%;top:49%;font-size:max(12px,3.6cqw)}html.port #s5u{left:8%;top:66%;font-size:7.5cqw}
 html.port #s5e{left:8%;top:73%;font-size:max(11px,3.3cqw)}
@@ -198,6 +198,7 @@ html.embed .top,html.embed .note,html.embed .lang,html.embed .back{display:none}
       <div class="a s4n" id="r1" data-in="22.1" data-out="25.1"><b>Sunspot</b><span data-k="p1"></span></div>
       <div class="a s4n" id="r2" data-in="22.5" data-out="25.1"><b>Saatavilla</b><span data-k="p2"></span></div>
       <div class="a s4n" id="r3" data-in="22.9" data-out="25.1"><b>Ololla</b><span data-k="p3"></span></div>
+      <div class="a s4n" id="r4" data-in="23.3" data-out="25.1"><b>Raami</b><span data-k="p4"></span></div>
       <!-- 5 · nimi -->
       <h2 class="a split" id="s5n" data-in="25.9" data-out="999">Mikko-Ville Lahti</h2>
       <p class="a" id="s5r" data-in="26.8" data-out="999" data-k="role"></p>
@@ -248,7 +249,7 @@ const T = {
     n1:"Suunnittele", n2:"Rakenna", n3:"Operoi",
     fb:"Palaute kulkee päivässä.",
     s4h:"palvelua tuotannossa juuri nyt.",
-    p1:"aurinkoiset terassit kartalla", p2:"ajanvaraus ilman komissiota", p3:"mökit suoraan omistajilta",
+    p1:"aurinkoiset terassit kartalla", p2:"ajanvaraus ilman komissiota", p3:"mökit suoraan omistajilta", p4:"kuitit ja paperit PDF:ksi",
     role:"Perustaja · RK9 AI Oy · Forssa",
     again:"Alusta",
     c1:"Ongelma", c2:"Mitä teen", c3:"Miten", c4:"Näyttö", c5:"Kuka",
@@ -273,7 +274,7 @@ const T = {
     n1:"Design", n2:"Build", n3:"Operate",
     fb:"Feedback arrives in a day.",
     s4h:"services in production right now.",
-    p1:"sunny terraces on a live map", p2:"booking with no commission", p3:"cabins direct from owners",
+    p1:"sunny terraces on a live map", p2:"booking with no commission", p3:"cabins direct from owners", p4:"receipts and papers to PDF",
     role:"Founder · RK9 AI Oy · Forssa, Finland",
     again:"Restart",
     c1:"Problem", c2:"What I do", c3:"How", c4:"Proof", c5:"Who",
@@ -301,8 +302,8 @@ function setLang(l){
   document.title = T[l].doc;
   stage.setAttribute('aria-label', T[l].aria);
   $('#scrub').setAttribute('aria-label', T[l].tl); $('.lang').setAttribute('aria-label', T[l].lg);
-  /* without a sampled digit the "3" goes back into the heading as text */
-  $$('[data-k]').forEach(el => { el.innerHTML = (el.id === 's4h' && !digitOK ? '3 ' : '') + T[l][el.dataset.k]; });
+  /* without a sampled digit the "4" goes back into the heading as text */
+  $$('[data-k]').forEach(el => { el.innerHTML = (el.id === 's4h' && !digitOK ? '4 ' : '') + T[l][el.dataset.k]; });
   $$('.split').forEach(split);
   $('#fi').setAttribute('aria-pressed', l === 'fi'); $('#en').setAttribute('aria-pressed', l === 'en');
   collect(); syncBtn(); render();
@@ -384,13 +385,13 @@ function buildDigit(){
     const o = oc.getContext('2d');
     o.fillStyle = '#fff'; o.textAlign = 'center'; o.textBaseline = 'middle';
     o.font = `800 ${fs}px Geist, system-ui, sans-serif`;
-    o.fillText('3', gx, gy);
+    o.fillText('4', gx, gy);
     const d = o.getImageData(0, 0, W, H).data;
     for (let y = 0; y < H; y += 7) for (let x = 0; x < W; x += 7){ cells++; if (d[(y * W + x) * 4 + 3] > 128) pts.push([x, y]); }
   } catch (e) { /* canvas read blocked */ }
   /* the glyph covers ~7 % of the canvas; an empty or solid mask means the
      read was blocked or randomised (e.g. resistFingerprinting): use a soft
-     cluster instead and put the "3" back into the heading as text */
+     cluster instead and put the "4" back into the heading as text */
   const f = cells ? pts.length / cells : 0;
   digitOK = f > 0.01 && f < 0.3;
   if (!digitOK){ pts.length = 0; for (let i = 0; i < 400; i++) pts.push([gx + gauss() * 70, gy + gauss() * 70]); }
