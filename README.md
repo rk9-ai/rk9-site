@@ -3,8 +3,8 @@
 Public marketing site for **RK9 AI OY** — [rk9.fi](https://rk9.fi).
 
 A single-page site: the "Elävä graafi" homepage — a 14 000-particle WebGL
-organism that morphs through nine scroll-driven scenes (sphere → four
-vendors → one disc → ring cycle → the three products → "3" → a dotted line) —
+organism that morphs through ten scroll-driven scenes (sphere → four
+vendors → one disc → ring cycle → the four products → "4" → a dotted line) —
 plus the 30 s explainer (`/selitys`) and a static privacy page. Bilingual (FI default / EN
 toggle). Raw WebGL, no frameworks, no build step: fonts and scripts are
 inlined, so the whole site is three HTML files and one image.
@@ -14,6 +14,9 @@ inlined, so the whole site is three HTML files and one image.
 - **Static files** in `site/` — committed ready-to-serve.
   - `site/index.html` — the homepage (self-contained, ~175 kB).
   - `site/tietosuoja.html` — privacy policy (served at `/tietosuoja`).
+  - `site/raami/index.html` — the Raami product page (`/raami`, fi + en), with the
+    app's Google Play texts and screenshots; `privacy.html` / `tietosuoja.html`
+    beside it are linked from Play, so their URLs must not change.
   - `site/selitys.html` — the 30 s explainer (Canvas 2D, served at `/selitys`).
     The homepage "Katso 30 s" dialog loads the same file in an iframe
     (`/selitys.html?embed=1&lang=fi|en`) only when opened — one source.
