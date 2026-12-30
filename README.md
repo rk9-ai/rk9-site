@@ -3,8 +3,8 @@
 Public marketing site for **RK9 AI OY** — [rk9.fi](https://rk9.fi).
 
 A single-page site: the "Elävä graafi" homepage — a 14 000-particle WebGL
-organism that morphs through nine scroll-driven scenes (sphere → four
-vendors → one disc → ring cycle → the three products → "3" → a dotted line) —
+organism that morphs through ten scroll-driven scenes (sphere → four
+vendors → one disc → ring cycle → the four products → "4" → a dotted line) —
 plus the 30 s explainer (`/selitys`) and a static privacy page. Bilingual (FI default / EN
 toggle). Raw WebGL, no frameworks, no build step: fonts and scripts are
 inlined, so the whole site is three HTML files and one image.
