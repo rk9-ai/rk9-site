@@ -469,6 +469,17 @@ body.finecursor #explainer button{cursor:pointer}
           <p class="rv" data-d="3" data-i="work.ololla.desc">Mökit suoraan omistajilta. Läpinäkyvät hinnat, ei piilomaksuja — varaus ja maksu samassa paikassa.</p>
           <a class="work-link rv" data-d="4" href="https://ololla.fi" target="_blank" rel="noopener noreferrer" data-magnet data-cursor="open">
             ololla.fi <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="work-panel sec" id="tyo-raami" data-scene="7" data-label="Raami|Raami">
+      <div class="wrap" style="display:flex">
+        <div class="work-card push">
+          <h3 class="rv" data-d="1">Raami</h3>
+          <span class="tag rv" data-d="2" data-i="work.raami.tag">Asiakirjaskanneri</span>
+          <p class="rv" data-d="3" data-i="work.raami.desc">Kuitit ja paperit PDF:ksi puhelimessa. Ei tiliä, ei mainoksia.</p>
+          <a class="work-link rv" data-d="4" href="/raami">
+            rk9.fi/raami <span aria-hidden="true">→</span></a>
           <p class="rv" data-d="4" style="margin-top:34px;font-family:var(--f-m);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)" data-i="work.tail">Seuraava tuote on aina tekeillä.</p>
         </div>
       </div>
@@ -476,15 +487,16 @@ body.finecursor #explainer button{cursor:pointer}
   </div>
 
   <!-- 7 · PROOF -->
-  <section class="sec" id="naytto" data-scene="7" data-label="Näyttö|Proof">
+  <section class="sec" id="naytto" data-scene="8" data-label="Näyttö|Proof">
     <div class="wrap">
       <div class="half rev">
         <div class="txt">
-          <h2 class="display rv"><span class="n3">3</span> <span data-i="proof.title">palvelua tuotannossa juuri nyt.</span></h2>
+          <h2 class="display rv"><span class="n3">4</span> <span data-i="proof.title">palvelua tuotannossa juuri nyt.</span></h2>
           <ul class="proof rv" data-d="1">
             <li><b>Sunspot</b><span data-i="proof.p1">aurinkoiset terassit kartalla</span></li>
             <li><b>Saatavilla</b><span data-i="proof.p2">ajanvaraus ilman komissiota</span></li>
             <li><b>Ololla</b><span data-i="proof.p3">mökit suoraan omistajilta</span></li>
+            <li><b>Raami</b><span data-i="proof.p4">kuitit ja paperit PDF:ksi</span></li>
           </ul>
         </div>
       </div>
@@ -492,7 +504,7 @@ body.finecursor #explainer button{cursor:pointer}
   </section>
 
   <!-- 8 · ONE -->
-  <section class="sec" id="yhteys" data-scene="8" data-label="Yhteys|Contact" aria-labelledby="fintitle">
+  <section class="sec" id="yhteys" data-scene="9" data-label="Yhteys|Contact" aria-labelledby="fintitle">
     <div>
       <p class="founder rv">Mikko-Ville Lahti</p>
       <p class="role rv" data-d="1" data-i="fin.role">Perustaja · RK9 AI Oy · Forssa</p>
@@ -590,11 +602,15 @@ const I18N = {
   "work.ololla.tag": ["Mökkivuokraus","Cabin rentals"],
   "work.ololla.desc":["Mökit suoraan omistajilta. Läpinäkyvät hinnat, ei piilomaksuja — varaus ja maksu samassa paikassa.",
                       "Cabins directly from their owners. Transparent prices, no hidden fees — booking and payment in one place."],
+  "work.raami.tag":  ["Asiakirjaskanneri","Document scanner"],
+  "work.raami.desc": ["Kuitit ja paperit PDF:ksi puhelimessa. Ei tiliä, ei mainoksia.",
+                      "Scan receipts and papers to PDF on your phone. No account, no ads."],
   "work.tail":       ["Seuraava tuote on aina tekeillä.","The next product is always in the works."],
   "proof.title":     ["palvelua tuotannossa juuri nyt.","services in production right now."],
   "proof.p1":        ["aurinkoiset terassit kartalla","sunny terraces on a live map"],
   "proof.p2":        ["ajanvaraus ilman komissiota","booking with no commission"],
   "proof.p3":        ["mökit suoraan omistajilta","cabins direct from owners"],
+  "proof.p4":        ["kuitit ja paperit PDF:ksi","receipts and papers to PDF"],
   "fin.lede":        ["Sähköposti menee suoraan perustajalle. Pyrimme vastaamaan 1–2 arkipäivässä.",
                       "Email goes straight to the founder. We aim to reply within 1–2 business days."],
   "fin.role":        ["Perustaja · RK9 AI Oy · Forssa","Founder · RK9 AI Oy · Forssa, Finland"],
@@ -794,7 +810,7 @@ SH.cabin = tgt();
     }
   }
 }
-/* proof: one big "3", rejection-sampled from an offscreen Geist 800 glyph.
+/* proof: one big "4", rejection-sampled from an offscreen Geist 800 glyph.
    Built now with whatever font is ready and rebuilt once Geist has loaded. */
 SH.digit = tgt();
 function buildDigit(){
@@ -803,7 +819,7 @@ function buildDigit(){
   const o = oc.getContext("2d");
   o.fillStyle = "#fff"; o.textAlign = "center"; o.textBaseline = "middle";
   o.font = "800 760px Geist, ui-sans-serif, system-ui, sans-serif";
-  o.fillText("3", W/2, H/2 + 20);
+  o.fillText("4", W/2, H/2 + 20);
   const r = mulberry32(3), k = 2.8/H;
   let d = null, n = 0, g = 0;
   try { d = o.getImageData(0, 0, W, H).data; } catch (e) { /* read blocked */ }
@@ -813,7 +829,7 @@ function buildDigit(){
       put(SH.digit, n++, (x - W/2)*k, (H/2 - y)*k, (r()-0.5)*0.05);
   }
   /* the glyph fills ~20 % of the canvas; an empty or solid mask means the read
-     was blocked or randomised (e.g. resistFingerprinting): keep the text "3"
+     was blocked or randomised (e.g. resistFingerprinting): keep the text "4"
      visible (html.no3) and use a soft cloud instead */
   const ok = g > 0 && n/g > 0.03 && n/g < 0.6;
   document.documentElement.classList.toggle("no3", !ok);
@@ -821,6 +837,25 @@ function buildDigit(){
   for (; n < N; n++) put(SH.digit, n, 0, 0, 0);
 }
 buildDigit();
+/* Raami: a sheet with text lines inside the four corner marks of a scanner */
+SH.page = tgt();
+{
+  const W = 0.56, H = 0.78, C = 0.24, M = 0.14;
+  for (let i=0;i<N;i++){
+    let x, y, role = 0;
+    const u = rnd(), a = rnd(), sx = rnd() < .5 ? -1 : 1, sy = rnd() < .5 ? -1 : 1;
+    if (u < 0.22){                       // corner marks, outside the sheet
+      const along = rnd() < .5;
+      x = sx*(W + M - (along ? a*C : 0)); y = sy*(H + M - (along ? 0 : a*C));
+    } else if (u < 0.55){                // sheet edge
+      if (rnd() < W/(W+H)){ x = (a*2-1)*W; y = sy*H; } else { x = sx*W; y = (a*2-1)*H; }
+    } else {                             // text lines, the last one shorter
+      const row = (rnd()*7)|0;
+      x = -W*0.72 + a*W*1.44*(row === 6 ? 0.55 : 1); y = H*0.66 - row*H*0.22;
+    }
+    put(SH.page, i, x + gauss()*0.007, y + gauss()*0.007, gauss()*0.02, role);
+  }
+}
 /* one person: a flat dotted line under the founder's name — 160 dots, each
    a small stack of particles, so it reads as dots rather than a bar */
 const LINE_L = 2.2, LINE_D = 160;
@@ -858,6 +893,7 @@ const SCENES = [
   { id:"sun",      t:SH.sun,      p:[0.55,0.95,0.00, 0.44, 0.02,1.05,0.95,1] },
   { id:"grid",     t:SH.grid,     p:[0.22,0.28,0.00,-0.42, 0.05,0.90,0.92,1] },
   { id:"cabin",    t:SH.cabin,    p:[0.30,0.74,0.00, 0.44, 0.02,0.95,1.05,1] },
+  { id:"page",     t:SH.page,     p:[0.14,0.30,0.00,-0.40, 0.00,0.95,0.95,0] },
   { id:"digit",    t:SH.digit,    p:[0.10,0.30,0.00,-0.40, 0.00,1.25,1.00,0] },
   { id:"line",     t:SH.line,     p:[0.04,0.45,0.00, 0.00, 0.00,0.95,1.00,0],
     oy:lineY, uni:(q,t) => [0, REDUCED ? 0 : 0.085*Math.pow(1-clamp01(q/0.8),2) + 0.004, -9, 1, 0, 0] },
