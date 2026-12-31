@@ -20,6 +20,10 @@ inlined, so the whole site is three HTML files and one image.
   - `site/selitys.html` — the 30 s explainer (Canvas 2D, served at `/selitys`).
     The homepage "Katso 30 s" dialog loads the same file in an iframe
     (`/selitys.html?embed=1&lang=fi|en`) only when opened — one source.
+  - `site/uusivuosi.html` + `site/uusivuosi/` — New Year greeting (`/uusivuosi`): three.js
+    fireworks over a frozen lake and a tin-casting toy. The bundle is built from
+    `src/uusivuosi/` (`npm ci && npm run build`); bump `?v=` in the HTML after a rebuild.
+    `video.mjs` renders the LinkedIn video frame by frame.
   - `site/og.jpg` — social share image (1200×630).
   - `site/fonts/` — Geist and Geist Mono as woff2 files, decoded from the homepage's
     inlined fonts. Subpages (`/sivustot`) load them so they match the homepage.
