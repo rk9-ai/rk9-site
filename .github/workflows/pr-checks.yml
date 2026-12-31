@@ -22,6 +22,9 @@ jobs:
           test -f site/joulu/enkelikello.glb
           test -f site/joulu/kello.min.js
           grep -q 'id="nayttamo"' site/joulu.html
+          test -f site/uusivuosi/uusivuosi.min.js
+          test -f site/uusivuosi/og.jpg
+          grep -q 'id="nayttamo"' site/uusivuosi.html
           grep -q 'id="stage"' site/index.html
           grep -q 'Tietosuojaseloste' site/tietosuoja.html
           grep -q 'id="stage"' site/selitys.html

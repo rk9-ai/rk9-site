@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hyvää uutta vuotta 2027 – RK9</title>
+<meta name="description" content="Ilotulitus järven jäällä. Laukaise raketti ja vala oma uudenvuodentinasi.">
+<link rel="canonical" href="https://rk9.fi/uusivuosi">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rk9.fi/uusivuosi">
+<meta property="og:title" content="Hyvää uutta vuotta 2027">
+<meta property="og:description" content="Laukaise raketti ja vala oma uudenvuodentinasi.">
+<meta property="og:image" content="https://rk9.fi/uusivuosi/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#03070d">
+<link rel="preload" href="/uusivuosi/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Familjen Grotesk"; font-weight: 400 700; font-display: swap; src: url("/uusivuosi/familjen-grotesk.woff2") format("woff2"); }
+  :root { --yo: #03070d; --lumi: #eaf2f5; --tina: #dfe5e6; --musta: #0a141b; --reuna: clamp(18px, 4.5vw, 56px); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--yo); color: var(--lumi); overflow: hidden; }
+  body { font: 500 1rem/1.4 "Familjen Grotesk", "Segoe UI", sans-serif; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  #nayttamo { position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; display: block; touch-action: pinch-zoom; opacity: 0; transition: opacity 1.4s; cursor: crosshair; }
+  .valmis #nayttamo { opacity: 1; }
+  #nayttamo:focus-visible { outline: 2px solid var(--tina); outline-offset: -4px; }
+  button, .rk9 { font: 600 1rem/1 "Familjen Grotesk", "Segoe UI", sans-serif; color: var(--lumi); }
+  button { min-height: 48px; padding: 0 20px; border: 0; border-radius: 5px; cursor: pointer; background: rgba(12, 26, 35, .82); touch-action: manipulation; }
+  button:hover { background: rgba(28, 50, 63, .92); }
+  button.paa { background: var(--tina); color: var(--musta); }
+  button.paa:hover { background: #fff; }
+  button:focus-visible, .rk9:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  /* Himmennys, jotta teksti erottuu myös kirkkaan purskeen ja lyhtyjen päältä. */
+  body::before, body::after { content: ""; position: fixed; left: 0; right: 0; pointer-events: none; }
+  body::before { top: 0; height: 110px; background: linear-gradient(rgba(3, 7, 13, .72), rgba(3, 7, 13, 0)); }
+  body::after { bottom: 0; height: 300px; background: linear-gradient(rgba(3, 7, 13, 0), rgba(3, 7, 13, .60) 45%, rgba(3, 7, 13, .84)); }
+  .video body::before, .video body::after { display: none; }
+  .yla, .ala { z-index: 1; }
+  .yla { position: fixed; top: max(14px, env(safe-area-inset-top)); left: var(--reuna); right: var(--reuna); display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+  .yla > * { pointer-events: auto; }
+  .rk9 { text-decoration: none; font-size: 1.25rem; font-weight: 700; padding: 14px 10px 14px 0; }
+  #aani { background: none; padding: 0 0 0 12px; color: var(--lumi); display: flex; align-items: center; gap: 9px; }
+  #aani:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+  #aani svg { width: 22px; height: 22px; }
+  #aani[aria-pressed="false"] .aallot, #aani[aria-pressed="true"] .hiljaa { display: none; }
+  .ala { position: fixed; left: var(--reuna); right: var(--reuna); bottom: max(26px, env(safe-area-inset-bottom)); display: flex; justify-content: space-between; align-items: flex-end; gap: 20px 32px; pointer-events: none; transition: opacity .5s; }
+  .ala button { pointer-events: auto; }
+  h1, h2 { margin: 0; font-weight: 700; letter-spacing: -.028em; line-height: .98; text-wrap: balance; }
+  h1 { font-size: clamp(2.5rem, 5.6vw, 4.9rem); }
+  h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); }
+  h2:focus { outline: none; }
+  .ala p { margin: .55em 0 0; color: var(--lumi); font-size: 1.1rem; max-width: 34ch; }
+  .napit { display: flex; gap: 10px; flex-wrap: wrap; flex: none; }
+  #vihje { position: fixed; left: 0; right: 0; top: max(76px, 11vh); text-align: center; padding: 0 24px; color: var(--lumi); opacity: 0; transition: opacity 1s; pointer-events: none; text-shadow: 0 0 12px var(--yo); }
+  #vihje.nakyy { opacity: .9; }
+  body[data-tila="valu"] #alku, body[data-tila="tulos"] #alku { opacity: 0; visibility: hidden; }
+  .piilo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #varalla { display: none; }
+  .eituettu #varalla { display: block; } .eituettu #alku .napit, .eituettu #aani, .eituettu #vihje { display: none; }
+  .video .yla, .video .ala, .video #vihje { display: none; }
+  @media (max-width: 760px) {
+    .ala { flex-direction: column; align-items: stretch; bottom: max(20px, env(safe-area-inset-bottom)); }
+    .napit button { flex: 1 1 auto; padding: 0 14px; }
+    h2:focus { outline: none; }
+  .ala p { font-size: 1.05rem; }
+  }
+  @media (max-height: 480px) { h1 { font-size: 2.1rem; } h2 { font-size: 1.8rem; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body data-tila="taivas">
+<canvas id="nayttamo" role="img" aria-label="Talviyö järven jäällä. Ilotulitus piirtää taivaalle luvun 2027, ja jää heijastaa valot."></canvas>
+
+<header class="yla">
+  <a class="rk9" href="https://rk9.fi/" aria-label="RK9, etusivulle">RK9</a>
+  <button id="aani" type="button" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 9.5h3.5l5-4v13l-5-4H3.5z"/><g class="aallot"><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18.3 6.5a8 8 0 0 1 0 11"/></g><g class="hiljaa"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg>
+    <span>Ääni</span>
+  </button>
+</header>
+
+<div id="vihje" aria-hidden="true">Napauta taivasta, niin raketti lähtee.</div>
+
+<main>
+  <section class="ala" id="alku">
+    <div>
+      <h1>Hyvää uutta vuotta</h1>
+      <p id="kello" hidden></p>
+      <p id="varalla">Selaimesi ei tue 3D-grafiikkaa, joten ilotulitus jää näkemättä. Toivotus on silti sama.</p>
+      <noscript><p>Ilotulitus tarvitsee JavaScriptin. Toivotus on silti sama.</p></noscript>
+    </div>
+    <div class="napit">
+      <button id="raketti" type="button">Laukaise raketti</button>
+      <button id="vala" class="paa" type="button">Vala tina</button>
+    </div>
+  </section>
+  <section class="ala" id="tulos" hidden>
+    <div><h2 tabindex="-1"></h2><p></p></div>
+    <div class="napit">
+      <button id="takaisin" type="button">Takaisin</button>
+      <button id="jaa" type="button">Jaa tinasi</button>
+      <button id="uusi" class="paa" type="button">Vala uusi</button>
+    </div>
+  </section>
+</main>
+<div class="piilo" id="kerro" role="status" aria-live="polite"></div>
+
+<script>addEventListener("error", function () { var c = document.documentElement.classList; if (!c.contains("valmis")) c.add("eituettu"); }, true);</script>
+<script type="module" src="/uusivuosi/uusivuosi.min.js?v=202612311700"></script>
+</body>
+</html>
