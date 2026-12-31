@@ -34,7 +34,11 @@ const UB = {
 };
 const maailma = new THREE.Scene(); maailma.matrixWorldAutoUpdate = true;
 const LISAAVA = { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, side: THREE.DoubleSide };
-maailma.add(maisema(U, TASO));
+// Kartat ladataan taustalla; kunnes ne ovat perillä, käytössä on yhden pikselin tilapäinen pinta.
+const kartta = (nimi, vari, toisto) => { const t = new THREE.Texture(); t.wrapS = t.wrapT = toisto ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = TASO ? 8 : 4; t.premultiplyAlpha = false; const c = document.createElement("canvas"); c.width = c.height = 1; const x = c.getContext("2d"); x.fillStyle = vari; x.fillRect(0, 0, 1, 1); t.image = c; t.needsUpdate = true;
+  t.valmis = new Promise(o => { const k = new Image(); k.onload = () => { t.dispose(); t.image = k; t.needsUpdate = true; o(); }; k.onerror = o; k.src = "/uusivuosi/" + nimi; }); return t; };
+const kartat = { kuusi: kartta("kuusi.webp", "rgba(0,0,0,0)"), kuusiN: kartta("kuusi-n.webp", "#8080ff"), jaa: kartta("jaa.jpg", "rgb(128,128,40)", true), lumi: kartta("lumi.jpg", "rgb(128,128,128)", true) }, KARTAT = Promise.all(Object.values(kartat).map(t => t.valmis));
+maailma.add(maisema(U, TASO, kartat));
 
 // ---------- Taivas ----------
 const taivas = new THREE.Mesh(new THREE.SphereGeometry(900, 40, 24), new THREE.ShaderMaterial({
@@ -45,10 +49,10 @@ float tahdet(vec3 d, float n, float raja){
   vec2 q=vec2(atan(d.x,-d.z)*n, asin(clamp(d.y,-1.,1.))*n); q.x*=cos(floor(q.y)/n); vec2 i=floor(q), f=fract(q);
   vec3 h=fract(sin(vec3(dot(i,vec2(127.1,311.7)),dot(i,vec2(269.5,183.3)),dot(i,vec2(419.2,371.9))))*43758.5453);
   float s=step(raja,h.z); vec2 o=.25+.5*h.xy; float r=length(f-o); float k=.6+.4*sin(uT*(1.+3.*h.x)+h.y*40.);
-  return s*smoothstep(.13,.0,r)*k*pow((h.z-raja)/(1.-raja),3.)*2.2;
+  float m=max((h.z-raja)/(1.-raja),0.); return s*(1.-smoothstep(0.,.10,r))*k*m*m*m*2.2;
 }
 void main(){ vec3 d=normalize(vD); vec3 c=taivas(d); float h=smoothstep(.02,.35,d.y);
-  c+=(vec3(.75,.88,1.)*tahdet(d,46.,.72)+vec3(1.,.9,.78)*tahdet(d.zyx*vec3(1.,1.,-1.),90.,.80)*.5)*h*.42;
+  c+=(vec3(.75,.88,1.)*tahdet(d,58.,.70)+vec3(1.,.9,.78)*tahdet(d.zyx*vec3(1.,1.,-1.),120.,.66)*.45)*h*.42;
   // Ohut yläpilvi, joka värjäytyy purskeista
   vec2 q=d.xz/(d.y+.16); float p=texture2D(uKohina,q*.055+uT*.0006).r*.65+texture2D(uKohina,q*.16-uT*.0009).r*.45; p=smoothstep(.52,.86,p)*smoothstep(.03,.28,d.y);
   vec3 lv=vec3(0.); for(int i=0;i<${N_VALO};i++){ vec3 l=normalize(uVp[i]-cameraPosition); lv+=uVc[i]*(.03+.35*pow(max(dot(l,d),0.),14.)); }
@@ -131,16 +135,16 @@ const LUKU = { ika: { value: 1e5 }, keski: { value: V3(0, 80, -170) }, koko: { v
 vec3 paikka(float t){ float e=1.-exp(-t*2.7); vec3 k=aD.xyz*uKoko; vec3 p=uKeski+k*e + aR.xyz*uKoko*.30*exp(-t*2.2)*(1.-exp(-t*9.)); float h=max(t-(4.3+1.5*aR.w),0.); p.y-=.9*h*h+.10*t; p+=aR.xyz*vec3(1.,.5,1.)*h*.9; return p; }
 void main(){ float s=position.y, t=uIka; float L=6.1+1.8*aD.w; if(t<0.||t>L){ gl_Position=vec4(2.,2.,2.,1.); return; }
   float h=mix(.34,.10,smoothstep(.4,2.2,t))+.35*smoothstep(4.6,6.,t); float a=max(t-s*h,0.); float k=.86+.3*sin(uT*(7.+9.*aR.w)+aD.w*40.);
-  float e=(1.-smoothstep(L-1.7,L,t))*mix(1.9,1.,smoothstep(0.,1.2,t))*k; vec3 c=mix(vec3(1.,.66,.28),vec3(.95,.97,1.),smoothstep(.35,.75,aR.w)); c=mix(c,vec3(1.,.42,.12),smoothstep(4.8,7.,t));
+  float e=(1.-smoothstep(L-1.7,L,t))*mix(.16,1.15,smoothstep(.05,1.5,t))*k; vec3 c=mix(vec3(1.,.66,.28),vec3(.95,.97,1.),smoothstep(.35,.75,aR.w)); c=mix(c,vec3(1.,.42,.12),smoothstep(4.8,7.,t));
   vC=c*e*8.5*pow(1.-s,1.3); piirra(paikka(a),paikka(a+.03),1.05*(1.-.6*s),s); }` }));
   m.frustumCulled = false; m.renderOrder = 5; maailma.add(m);
 }
 { // Lumihiutaleet
-  const n = TASO ? 900 : 420, p = new Float32Array(n * 3), r = arpa(13); for (let i = 0; i < n * 3; i++) p[i] = r();
+  const n = TASO ? 800 : 380, p = new Float32Array(n * 3), r = arpa(13); for (let i = 0; i < n * 3; i++) p[i] = r();
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(p, 3));
   const m = new THREE.Points(g, new THREE.ShaderMaterial({ uniforms: U, ...LISAAVA, vertexShader: YHTEINEN + /* glsl */`uniform vec2 uRuutu; uniform float uSkaala; varying vec3 vC;
 void main(){ vec3 q=position; vec3 p=vec3(fract(q.x+uT*.012+.02*sin(uT*.6+q.z*20.)),fract(q.y-uT*(.035+.03*q.z)),fract(q.z+.01*sin(uT*.4+q.x*30.)))*vec3(26.,9.,22.)+vec3(-13.,0.,-22.);
-  gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); float w=.030*projectionMatrix[1][1]*uRuutu.y*.5/gl_Position.w; gl_PointSize=clamp(w,1.3*uSkaala,14.*uSkaala);
+  gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); float w=.019*projectionMatrix[1][1]*uRuutu.y*.5/gl_Position.w; gl_PointSize=clamp(w,1.3*uSkaala,14.*uSkaala);
   vC=(vec3(.02,.03,.042)+purskevalo(p,vec3(0.,1.,0.),1.)*.35+lyhtyvalo(p,vec3(0.,1.,0.),1.)*.16)*smoothstep(.5,2.,gl_Position.w)*min(1.,w/1.3+.3); }`,
     fragmentShader: `precision highp float; varying vec3 vC; void main(){ float r=length(gl_PointCoord-.5)*2.; gl_FragColor=vec4(vC*max(0.,1.-r*r),0.); }` }));
   m.frustumCulled = false; m.renderOrder = 7; maailma.add(m);
@@ -178,7 +182,7 @@ void main(){
   #ifdef TINA
     vec2 h=vO.xy*.9+vO.z*.6; vec3 hn=vec3(texture2D(uKohina,h).r,texture2D(uKohina,h+.37).r,texture2D(uKohina,h+.71).r)-.5; n=normalize(n+hn*.075); k+=.12*texture2D(uKohina,h*.7).g-.06;
   #endif
-  float nv=max(dot(n,e),0.); vec3 F=uSavy+(1.-uSavy)*pow(1.-nv,5.); vec3 d=reflect(-e,n), c=vec3(0.), paino=F; float ao=1.;
+  float nv=clamp(dot(n,e),0.,1.); vec3 F=uSavy+(1.-uSavy)*pow(1.-nv,5.); vec3 d=reflect(-e,n), c=vec3(0.), paino=F; float ao=1.;
   #ifdef TINA
     // Säteenseuranta etäisyyskentässä: enintään ${TASO ? 3 : 2} kimpoamista.
     ao=clamp(.35+kentta(vO+transpose(uMaa)*n*.16)*4.5,.25,1.);
@@ -227,12 +231,12 @@ void main(){ gl_Position=vec4(2.,2.,2.,1.); bool jatkuva=aR.w<.24; float a,el,vo
 // ---------- Jää ja kuvankäsittely ----------
 const rt = (w, h, o = {}) => new THREE.WebGLRenderTarget(w, h, { type: HDR, depthBuffer: false, ...o });
 const peiliRT = rt(4, 4, { depthBuffer: true, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }), kuvaRT = rt(4, 4, { depthBuffer: true, samples: KOSKETUS ? 2 : 4 });
-const uPeiliKaytossa = { value: 1 }, jaaMesh = jaa(U, { value: peiliRT.texture }, uPeiliKaytossa, uRoiske); maailma.add(jaaMesh);
+const uPeiliKaytossa = { value: 1 }, jaaMesh = jaa(U, { value: peiliRT.texture }, uPeiliKaytossa, uRoiske, kartat); maailma.add(jaaMesh);
 const kamera = new THREE.PerspectiveCamera(46, 1, .1, 1500), peiliK = new THREE.PerspectiveCamera(); peiliK.matrixAutoUpdate = false; peiliK.matrixWorldAutoUpdate = false; kamera.layers.enable(KIRK); peiliK.layers.enable(KIRK);
 const PEILAUS = new THREE.Matrix4().makeScale(1, -1, 1);
 const ruutuK = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), ruutuS = new THREE.Scene(), ruutuG = new THREE.BufferGeometry(); ruutuG.setAttribute("position", new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)); const ruutu = new THREE.Mesh(ruutuG); ruutu.frustumCulled = false; ruutuS.add(ruutu);
 const kalvo = (u, fs, o = {}) => new THREE.ShaderMaterial({ uniforms: u, depthTest: false, depthWrite: false, ...o, vertexShader: `varying vec2 vU; void main(){ vU=position.xy*.5+.5; gl_Position=vec4(position.xy,0.,1.); }`, fragmentShader: `precision highp float; varying vec2 vU; ` + fs });
-const alas = kalvo({ t: { value: null }, p: { value: new THREE.Vector2() }, eka: { value: 0 } }, `uniform sampler2D t; uniform vec2 p; uniform float eka; vec3 g(float x,float y){ vec3 c=min(texture2D(t,vU+vec2(x,y)*p).rgb,vec3(40.)); return c; } float w(vec3 c){ return eka>.5?1./(1.+max(c.r,max(c.g,c.b))):1.; }
+const alas = kalvo({ t: { value: null }, p: { value: new THREE.Vector2() }, eka: { value: 0 } }, `uniform sampler2D t; uniform vec2 p; uniform float eka; vec3 g(float x,float y){ vec3 c=texture2D(t,vU+vec2(x,y)*p).rgb; return vec3(c.r>=0.?min(c.r,40.):0.,c.g>=0.?min(c.g,40.):0.,c.b>=0.?min(c.b,40.):0.); } float w(vec3 c){ return eka>.5?1./(1.+max(c.r,max(c.g,c.b))):1.; }
   void main(){ vec3 a=g(-1.,-1.),b=g(1.,-1.),c=g(-1.,1.),d=g(1.,1.),e=g(0.,0.); float wa=w(a),wb=w(b),wc=w(c),wd=w(d),we=w(e)*4.; gl_FragColor=vec4((a*wa+b*wb+c*wc+d*wd+e*we)/(wa+wb+wc+wd+we),1.); }`);
 const ylos = kalvo({ t: { value: null }, p: { value: new THREE.Vector2() }, k: { value: 1 } }, `uniform sampler2D t; uniform vec2 p; uniform float k; void main(){ vec3 s=vec3(0.); for(int i=-1;i<2;i++) for(int j=-1;j<2;j++) s+=texture2D(t,vU+vec2(float(i),float(j))*p).rgb*(i==0?2.:1.)*(j==0?2.:1.)/16.; gl_FragColor=vec4(s*k,1.); }`, { ...LISAAVA });
 const loppu = kalvo({ t: { value: null }, b: { value: null }, uT: U.uT, uP: { value: 1 }, uAA: { value: 0 }, uK: { value: new THREE.Vector2(1, 1) } }, `uniform sampler2D t,b; uniform float uT,uP,uAA; uniform vec2 uK; vec3 k(vec2 o){ vec3 c=min(texture2D(t,vU+o/uK).rgb,vec3(30.)); return c/(1.+max(c.r,max(c.g,c.b))); }
@@ -324,20 +328,21 @@ function tinanLiike(dt) {
   if (tina.visible) {
     t.kulma += dt * (RAUHA ? .12 : .42) + t.kulmaV; t.kulmaV *= Math.exp(-dt * 2.5);
     if (t.vaihe === 0 || t.vaihe === 3) { ap2.set(-1.02, .37, -6.7); tina.position.lerp(ap2, 1 - Math.exp(-dt * 3)); const s = tina.scale.x; tina.scale.setScalar(s + (.30 - s) * (1 - Math.exp(-dt * 3))); }
-    tina.rotation.set(t.kall + .06 * Math.sin(T * .8), .3 + .9 * Math.sin(t.kulma * .8) + (t.vaihe === 1 ? 3.4 * (1 - pehmea(5.5, 7.6, t.t)) : 0), 0); tina.updateMatrixWorld(); tinaMat.uniforms.uMaa.value.setFromMatrix4(new THREE.Matrix4().makeRotationFromEuler(tina.rotation));
+    tina.rotation.set(t.kall + .06 * Math.sin(T * .8), .3 + .9 * Math.sin(t.kulma * .8) + (t.vaihe === 1 && !RAUHA ? 3.4 * (1 - pehmea(5.5, 7.6, t.t)) : 0), 0); tina.updateMatrixWorld(); tinaMat.uniforms.uMaa.value.setFromMatrix4(new THREE.Matrix4().makeRotationFromEuler(tina.rotation));
   }
 }
 function naytaTulos() {
   tila.vaihe = 2; const [o, s] = ENNUSTEET[tila.laji]; $("#tulos h2").textContent = o; $("#tulos p").textContent = s; $("#tulos").hidden = false; document.body.dataset.tila = "tulos"; kerro(o + ". " + s);
-  const w = Math.min(nakyvaX(-175) * .75, 80); laukaise(-w, 92, -180, "paju", "okra", "okra", { s: 1 }); laukaise(w, 84, -180, "kuori", "puna", "hopea", { viive: .5 }); laukaise(w * .1, 112, -190, "palmu", "kulta", "hopea", { viive: 1.3 });
+  if (document.activeElement === document.body) $("#tulos h2").focus({ preventScroll: true });
+  if (RAUHA) return; const w = Math.min(nakyvaX(-175) * .75, 80); laukaise(-w, 92, -180, "paju", "okra", "okra", { s: 1 }); laukaise(w, 84, -180, "kuori", "puna", "hopea", { viive: .5 }); laukaise(w * .1, 112, -190, "palmu", "kulta", "hopea", { viive: 1.3 });
 }
-function takaisin() { tila.vaihe = 3; document.body.dataset.tila = "taivas"; $("#tulos").hidden = true; }
+function takaisin() { tila.vaihe = 3; document.body.dataset.tila = "taivas"; $("#tulos").hidden = true; $("#vala").focus({ preventScroll: true }); }
 
 // ---------- Kamera ----------
 const kam = { p: V3(0, 1.72, 1.4), pi: 0, ya: 0, vPi: 0, vYa: 0, lahi: 0 };
 function kameraLiike(dt) {
-  const pysty = kamera.aspect < 1, fov = pysty ? 64 : 47; const tavoite = tila.vaihe === 1 || tila.vaihe === 2 ? 1 : 0; kam.lahi += (tavoite - kam.lahi) * (1 - Math.exp(-dt * 1.7));
-  const l = kam.lahi, ylos = tila.vaihe === 2 || (tila.vaihe === 1 && tila.t > 5.4) ? 1 : 0; kam.yl = (kam.yl || 0) + (ylos - (kam.yl || 0)) * (1 - Math.exp(-dt * 1.5));
+  const pysty = kamera.aspect < 1, fov = pysty ? 64 : 47; const tavoite = tila.vaihe === 1 || tila.vaihe === 2 ? 1 : 0; kam.lahi += (tavoite - kam.lahi) * (RAUHA ? 1 : 1 - Math.exp(-dt * 1.7));
+  const l = kam.lahi, ylos = tila.vaihe === 2 || (tila.vaihe === 1 && tila.t > 5.4) ? 1 : 0; kam.yl = (kam.yl || 0) + (ylos - (kam.yl || 0)) * (RAUHA ? 1 : 1 - Math.exp(-dt * 1.5));
   if (!kam.vedossa) { kam.vPi *= Math.exp(-dt * .25); kam.vYa *= Math.exp(-dt * .25); }
   const pi0 = pysty ? .235 : .175, pi1 = -.10 + kam.yl * (pysty ? .135 : .17), sw = RAUHA ? 0 : 1;
   const pi = pi0 + (pi1 - pi0) * l + kam.vPi * (1 - l) + sw * .004 * Math.sin(T * .31), ya = kam.vYa * (1 - l * .8) + sw * .012 * Math.sin(T * .17);
@@ -377,13 +382,16 @@ function piirra() {
   loppu.uniforms.t.value = kuvaRT.texture; loppu.uniforms.uAA.value = kuvaRT.samples ? 0 : 1; loppu.uniforms.uK.value.set(W, H); loppu.uniforms.b.value = hehku[0].texture; aja(loppu, null);
 }
 // Tarkkuus säätyy laitteen nopeuden mukaan: 30 kuvan mediaani ratkaisee, ja taso vain laskee.
-const TASOT = [[1, KOSKETUS ? 2 : 4], [.84, 2], [.72, 2], [.62, 0], [.52, 0], [.42, 0]]; let taso = 0, ed = 0, ka = 0, seis = false, ohita = 40; const ajat = [];
+const TASOT = [[1, KOSKETUS ? 2 : 4], [.84, 2], [.72, 2], [.62, 0], [.52, 0], [.42, 0]]; let taso = 0, ed = 0, ka = 0, seis = false, ohita = 12, edKa = 0, kokeiltu = 0, lukittu = false, piilossa = false; const ajat = [];
 function asetaTaso(n) { taso = n; tarkkuus = TASOT[n][0]; if (kuvaRT.samples !== TASOT[n][1]) { kuvaRT.samples = TASOT[n][1]; kuvaRT.dispose(); } koko(); ohita = 6; }
 function ruudunpaivitys(ms) {
   if (seis) return;
   requestAnimationFrame(ruudunpaivitys); const raaka = ed ? ms - ed : 16, dt = Math.min(.08, raaka / 1000); ed = ms; paivita(dt); piirra();
-  if (ohita > 0) { ohita--; return; } if (raaka > 1000 || tila.gen) return; ajat.push(raaka); if (ajat.length < 30) return;
-  ka = ajat.sort((a, b) => a - b)[15]; ajat.length = 0; if (ka > 22 && taso < TASOT.length - 1) asetaTaso(Math.min(TASOT.length - 1, taso + (ka > 70 ? 3 : ka > 45 ? 2 : 1)));
+  if (ohita > 0) { ohita--; return; } if (piilossa) { piilossa = false; return; } if (tila.gen) return; ajat.push(raaka); if (ajat.length < 30 && !(ajat.length === 8 && Math.min(...ajat) > 70)) return;
+  ka = ajat.sort((a, b) => a - b)[ajat.length >> 1]; ajat.length = 0; if (lukittu && ka < 45) return;
+  // Virransäästötila rajoittaa sivun 30 kuvaan sekunnissa. Jos kaksi pudotusta ei auta, palataan täyteen laatuun.
+  if (ka > 30 && ka < 37 && edKa > 30 && edKa < 37) { if (++kokeiltu >= 2) { lukittu = true; asetaTaso(Math.max(0, taso - 2)); return; } } edKa = ka;
+  if (ka > 22 && taso < TASOT.length - 1) asetaTaso(Math.min(TASOT.length - 1, taso + (ka > 70 ? 3 : ka > 45 ? 2 : 1)));
 }
 
 // ---------- Ohjaus ----------
@@ -403,18 +411,22 @@ let vihjeAika; function piilota() { clearTimeout(vihjeAika); $("#vihje").classLi
 $("#raketti").addEventListener("click", () => { satunnainen(); piilota(); });
 $("#vala").addEventListener("click", () => { piilota(); vala(); }); $("#uusi").addEventListener("click", () => vala()); $("#takaisin").addEventListener("click", takaisin);
 $("#jaa").addEventListener("click", async e => { const b = e.currentTarget, url = `${location.origin}${location.pathname}?tina=${tila.siemen}`, [o] = ENNUSTEET[tila.laji];
-  if (navigator.share && KOSKETUS) { try { await navigator.share({ title: "Uudenvuodentina", text: o + ".", url }); } catch {} return; }
-  try { await navigator.clipboard.writeText(url); b.textContent = "Linkki kopioitu"; } catch { prompt("Kopioi linkki:", url); } setTimeout(() => { b.textContent = "Jaa tinasi"; }, 2200); });
-$("#aani").addEventListener("click", e => { if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); const g = ctx.createGain(); g.gain.value = .5; const c = ctx.createDynamicsCompressor(); g.connect(c); c.connect(ctx.destination); aanet = teeAanet(ctx, g); } ctx.resume(); aaniPaalla = !aaniPaalla; if (!aaniPaalla) ctx.suspend(); e.currentTarget.setAttribute("aria-pressed", aaniPaalla); e.currentTarget.querySelector("span").textContent = aaniPaalla ? "Ääni pois" : "Ääni päälle"; });
-document.addEventListener("visibilitychange", () => { if (ctx && aaniPaalla) document.hidden ? ctx.suspend() : ctx.resume(); });
-kangas.addEventListener("webglcontextlost", e => { e.preventDefault(); location.reload(); });
+  if (navigator.share && KOSKETUS) { try { await navigator.share({ title: "Uudenvuodentina", text: o + ".", url }); return; } catch (q) { if (q.name === "AbortError") return; } }
+  let ok = false; try { await navigator.clipboard.writeText(url); ok = true; } catch { const a = document.createElement("textarea"); a.value = url; a.style.cssText = "position:fixed;top:0;opacity:0"; document.body.append(a); a.select(); try { ok = document.execCommand("copy"); } catch {} a.remove(); b.focus(); }
+  if (!ok) { $("#tulos p").textContent = url; return; } b.textContent = "Linkki kopioitu"; kerro("Linkki kopioitu."); setTimeout(() => { b.textContent = "Jaa tinasi"; }, 2200); });
+$("#aani").addEventListener("click", e => { if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); const g = ctx.createGain(); g.gain.value = .5; const c = ctx.createDynamicsCompressor(); g.connect(c); c.connect(ctx.destination); aanet = teeAanet(ctx, g); } ctx.resume(); aaniPaalla = !aaniPaalla; if (!aaniPaalla) ctx.suspend(); e.currentTarget.setAttribute("aria-pressed", aaniPaalla); });
+document.addEventListener("visibilitychange", () => { piilossa = true; if (ctx && aaniPaalla) document.hidden ? ctx.suspend() : ctx.resume(); });
+// Kontekstin menetys: yksi uudelleenlataus kevyemmällä tasolla, sitten tekstiversio.
+const varalle = () => { seis = true; document.body.dataset.tila = "taivas"; $("#tulos").hidden = true; document.documentElement.classList.add("eituettu"); };
+const uudelleen = () => { let n = 9; try { n = +(sessionStorage.uv || 0); sessionStorage.uv = n + 1; } catch {} if (n < 1) location.reload(); else varalle(); };
+kangas.addEventListener("webglcontextlost", e => { e.preventDefault(); seis = true; document.hidden ? document.addEventListener("visibilitychange", uudelleen, { once: true }) : uudelleen(); });
 
 // Laskuri vuodenvaihteeseen Suomen ajassa
 const KESKIYO = Date.UTC(2026, 11, 31, 22, 0, 0); let juhlittu = Date.now() >= KESKIYO;
-function kello() { const j = KESKIYO - Date.now(), e = $("#kello"); if (j <= 0) { e.hidden = true; if (!juhlittu) { juhlittu = true; if (tila.vaihe !== 1) { kirjoita2027(); for (let i = 0; i < 8; i++) satunnainen(undefined, undefined, { viive: 3 + i * .45 }); seuraava = T + 9; } } return; }
+function kello() { const j = KESKIYO - Date.now(), e = $("#kello"); if (j <= 0) { e.hidden = true; if (!juhlittu && tila.vaihe !== 1) { juhlittu = true; { kirjoita2027(); for (let i = 0; !RAUHA && i < 8; i++) satunnainen(undefined, undefined, { viive: 3 + i * .45 }); seuraava = T + 9; } } return; }
   const s = Math.ceil(j / 1000), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; e.hidden = s > 86400; e.textContent = "Vuosi vaihtuu " + (h ? `${h} h ${m} min` : m ? `${m} min ${s % 60} s` : `${s} s`) + " päästä"; }
 
-koko(); kameraLiike(10);
-if (VIDEO) { document.documentElement.classList.add("video"); window.__uv = { maailma, askel: (dt, ohita) => { paivita(dt); if (!ohita) piirra(); }, vala, takaisin, laukaise, satunnainen, kirjoita2027, tapahtumat, teeAanet, kam, tila, get T() { return T; } }; }
-else { if (!juhlittu) { kello(); setInterval(kello, 1000); } (R.compileAsync(maailma, kamera).catch(() => {})).then(() => { document.documentElement.classList.add("valmis"); requestAnimationFrame(ruudunpaivitys); }); const s = +par.get("tina"); if (s > 0 && s < 1e6) setTimeout(() => vala(Math.floor(s)), 1200); else vihjeAika = setTimeout(() => { $("#vihje").classList.add("nakyy"); vihjeAika = setTimeout(piilota, 9000); }, 7500); if (par.has("mittaa")) { window.__uv = { get ka() { return ka; }, get tarkkuus() { return tarkkuus; }, get koko() { return [W, H]; }, vala, kirjoita2027, satunnainen, paivita, piirra, R, maailma, kuvaRT, seis: () => { seis = true; }, get taso() { return taso; } }; } }
+koko(); kameraLiike(10); if (!VIDEO) { try { if (+sessionStorage.uv > 0) asetaTaso(3); } catch {} setTimeout(() => { try { sessionStorage.removeItem("uv"); } catch {} }, 30000); }
+if (VIDEO) { document.documentElement.classList.add("video"); KARTAT.then(() => { window.__uv = { maailma, askel: (dt, ohita) => { paivita(dt); if (!ohita) piirra(); }, vala, takaisin, laukaise, satunnainen, kirjoita2027, tapahtumat, teeAanet, kam, tila, get T() { return T; } }; }); }
+else { if (!juhlittu) { kello(); setInterval(kello, 1000); } Promise.all([R.compileAsync(maailma, kamera).catch(() => {}), Promise.race([KARTAT, new Promise(o => setTimeout(o, 6000))])]).then(() => { document.documentElement.classList.add("valmis"); requestAnimationFrame(ruudunpaivitys); }); const s = +par.get("tina"); if (s > 0 && s < 1e6) setTimeout(() => vala(Math.floor(s)), 1200); else vihjeAika = setTimeout(() => { $("#vihje").classList.add("nakyy"); vihjeAika = setTimeout(piilota, 9000); }, 7500); if (par.has("mittaa")) { window.__uv = { get ka() { return ka; }, get tarkkuus() { return tarkkuus; }, get koko() { return [W, H]; }, vala, kirjoita2027, satunnainen, paivita, piirra, R, maailma, kuvaRT, seis: () => { seis = true; }, get taso() { return taso; } }; } }
 if (VIDEO) document.documentElement.classList.add("valmis");

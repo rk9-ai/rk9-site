@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild main.js --bundle --minify --format=esm --target=es2022 --outfile=../../site/uusivuosi/uusivuosi.min.js"
+    "build": "esbuild main.js --bundle --minify --format=esm --target=es2021 --outfile=../../site/uusivuosi/uusivuosi.min.js"
   },
   "dependencies": {
     "esbuild": "0.28.2",

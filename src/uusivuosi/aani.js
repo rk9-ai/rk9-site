@@ -1,7 +1,7 @@
 // Syntetisoitu ääni. Pamaus kuullaan vasta, kun ääni on ehtinyt järven yli (343 m/s).
 export function teeAanet(ctx, ulos) {
   const sr = ctx.sampleRate, koh = ctx.createBuffer(1, sr * 2, sr), k = koh.getChannelData(0);
-  let s = 12345; const rnd = () => ((s = (s * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+  let s = 12345; const rnd = () => ((s = (Math.imul(s, 1103515245) + 12345) & 0x7fffffff) / 0x7fffffff);
   for (let i = 0; i < k.length; i++) k[i] = rnd() * 2 - 1;
   const ir = ctx.createBuffer(2, sr * 3.2, sr);
   for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); let y = 0; for (let i = 0; i < d.length; i++) { const t = i / sr; y += ((rnd() * 2 - 1) - y) * (.05 + .5 * Math.exp(-t * 3)); let e = Math.exp(-t * 1.9) * .5; for (const q of [.31, .74, 1.32]) e += .9 * Math.exp(-Math.abs(t - q - c * .02) * 22) * Math.exp(-q); d[i] = y * e; } }

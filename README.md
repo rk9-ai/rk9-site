@@ -24,6 +24,9 @@ inlined, so the whole site is three HTML files and one image.
     fireworks over a frozen lake and a tin-casting toy. The bundle is built from
     `src/uusivuosi/` (`npm ci && npm run build`); bump `?v=` in the HTML after a rebuild.
     `video.mjs` renders the LinkedIn video frame by frame.
+    `kuusi-paisto.js` grows the snowy spruces from scanned twigs and bakes them to
+    `kuusi*.webp`. Materials are CC0: Poly Haven `fir_tree_01` (twigs), ambientCG
+    `Ice003` and `Snow006`. Font: Familjen Grotesk (OFL).
   - `site/og.jpg` — social share image (1200×630).
   - `site/fonts/` — Geist and Geist Mono as woff2 files, decoded from the homepage's
     inlined fonts. Subpages (`/sivustot`) load them so they match the homepage.
